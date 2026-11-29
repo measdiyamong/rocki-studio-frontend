@@ -1,28 +1,41 @@
+@if(product) {
+  <article class="product-card">
+    <button
+      type="button"
+      class="product-wishlist"
+      [attr.aria-pressed]="wishlistService.isSaved(product)"
+      [attr.aria-label]="wishlistService.isSaved(product) ? 'Remove from wishlist' : 'Add to wishlist'"
+      (click)="toggleWishlist(product)">
+      {{ wishlistService.isSaved(product) ? '♥' : '♡' }}
+    </button>
 
-      <div class="bg-white shadow-md rounded-xl p-5 flex flex-col items-center h-90">  
+    <div class="product-media-wrap" [routerLink]="['/ProductDetail']" [queryParams]="{ product_id: product._id }">
+      <img
+        [src]="product.image || '/Banner.png'"
+        [alt]="product.title"
+        class="product-media product-media--primary"
+      />
+      @if (product.hoverImage) {
         <img
-          [src]="product.image"
-          [alt]="product.title"
-          class="w-max h-40 object-cover rounded-md mb-4"
+          [src]="product.hoverImage"
+          [alt]="product.title + ' alternate view'"
+          class="product-media product-media--alternate"
         />
-        <h3 class="text-lg font-semibold text-neutral-900 mb-1 product-title">
-          {{ product.title }}
-        </h3>
-        <div 
-          [routerLink]="['/ProductDetail']"
-          [queryParams]="{ product_id: product.id }"
-          >
-          
-          <p class="text-xs text-gray-600 mb-2 product-description cursor-pointer">{{ product.description }}</p>
-        </div>
-         
-        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-          <p class="text-lg font-bold text-red-600 mb-1">
-            ${{ product.price }}<br>
-            <span class="text-sm ">
-              {{ product.price | khcurrency }}
-            </span>
-          </p>
-           <input type="button" (click)="addToCart(product)" value="Add to Cart" class="bg-blue-500 text-white text-xs px-4 py-2 rounded hover:bg-blue-600 transition duration-200 cursor-pointer" >
-        </div>
-      </div>
+      }
+      <button type="button" class="product-add" (click)="$event.stopPropagation(); addToCart(product)">
+        Add to bag
+      </button>
+    </div>
+
+    <div class="product-text" [routerLink]="['/ProductDetail']" [queryParams]="{ product_id: product._id }">
+      <p class="product-category">{{ product.category || 'Essentials' }}</p>
+      <h3 class="product-title">{{ product.title }}</h3>
+      <p class="product-description">{{ product.description }}</p>
+    </div>
+
+    <div class="product-actions">
+      <p class="product-price">${{ product.price }}</p>
+      <span class="product-price-local">{{ product.price | khcurrency }}</span>
+    </div>
+  </article>
+}

@@ -1,51 +1,142 @@
 
-    
-<app-nav></app-nav>
-    <!-- Product Detail Section -->
-    <div class="container mx-auto px-10 py-8" >
-        <!-- Breadcrumb -->
-        <nav class="text-sm text-gray-600 mb-8">
-            <a routerLink="/" class="hover:text-gray-900">Home</a> /
-            <a href="#" class="hover:text-gray-900">Men</a> /
-            <a href="#" class="hover:text-gray-900">Hoodies</a> /
-            <span class="text-gray-900">Hypebeast Unlimited Hoodie</span>
-        </nav>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-1">
-            <!-- Product Images -->
-            <div class="space-y-6 flex flex-col items-center justify-center">
-                <div class="aspect-square bg-neutral-70 rounded-lg object-contain w-50">
-                    <img src="{{ product.image }}" alt="Hypebeast Unlimited Hoodie" class="w-full h-full object-cover product-image">
-                </div>
-            
-            </div>
+<div class="product-page-shell">
+  @if (loading) {
+    <p class="product-state">Loading product...</p>
+  }
 
-            <!-- Product Info -->
-            <div class="space-y-6">
-                <div>
-                    <h1 class="text-4xl font-display font-black mb-2"> {{ product.title }} </h1>
-                    <div class="flex items-center space-x-4">
-                        <span class="text-3xl font-bold">$189.99</span>
-                    </div>
-                </div>
+  @if (error) {
+    <div class="product-state product-state--error">
+      <p>{{ error }}</p>
+      <button routerLink="/product-page" class="back-button">Back to products</button>
+    </div>
+  }
 
-                <!-- Action Buttons -->
-                <div class="space-y-4">
-                    <button class="w-full bg-black text-white py-4 px-6 rounded-lg font-semibold text-lg hover:bg-gray-800 transform hover:scale-[1.02] transition-all duration-200"
-                        (click)="addToCart(product)"
-                    >
-                        ADD TO CART
-                    </button>
-                </div>
+  @if (product) {
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <a routerLink="/product-page">Products</a>
+      <span>/</span>
+      <span>{{ product.title }}</span>
+    </nav>
 
-                <!-- Features -->
-                <div class="border-t pt-6 space-y-4">
-                    <div class="flex items-center space-x-3">
-                        <span class="text-sm"> {{ product.description }}</span>
-                    </div>
-                   
-                 </div>
-            </div>
+    <section class="product-detail" aria-label="Product details">
+      <div class="gallery-panel">
+        <div class="gallery-main">
+          <img [src]="gallery[0] || product.image || '/Banner.png'" [alt]="product.title" />
         </div>
-     </div>
+        <div class="gallery-thumbs" aria-label="More product photos">
+          @for (image of gallery; track image; let idx = $index) {
+            <button type="button" class="thumb-button" [class.is-active]="idx === 0" [attr.aria-label]="'View product image ' + (idx + 1)">
+              <img [src]="image" [alt]="product.title + ' view ' + idx" />
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="product-panel">
+        <p class="eyebrow">{{ product.category || 'Essential wardrobe' }}</p>
+        <h1>{{ product.title }}</h1>
+        <div class="price-row">
+          <span class="price">{{ product.price | currency }}</span>
+          <span class="meta">Free shipping and returns</span>
+        </div>
+
+        <div class="summary-block">
+          <p>{{ product.description }}</p>
+        </div>
+
+        <div class="selector-block">
+          <div class="selector-header">
+            <span>Colour</span>
+            <span>{{ selectedColor }}</span>
+          </div>
+          <div class="option-list" role="listbox" aria-label="Select color">
+            @for (color of colorOptions; track color) {
+              <button type="button" class="option-chip" [class.is-selected]="selectedColor === color" (click)="selectedColor = color">
+                {{ color }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="selector-block">
+          <div class="selector-header">
+            <span>Size</span>
+            <span>{{ selectedSize }}</span>
+          </div>
+          <div class="option-list" role="listbox" aria-label="Select size">
+            @for (size of sizeOptions; track size) {
+              <button type="button" class="option-chip" [class.is-selected]="selectedSize === size" (click)="selectedSize = size">
+                {{ size }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="primary-button" (click)="addToCart(product)">Add to bag</button>
+          <button type="button" class="secondary-button">Save for later</button>
+        </div>
+
+        <ul class="feature-list">
+          <li>Italian-inspired construction</li>
+          <li>Premium cotton blend</li>
+          <li>Designed for all-day comfort</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="details-section" aria-label="Product information">
+      <div class="details-copy">
+        <p class="eyebrow">Crafted for movement</p>
+        <h2>Made to live in.</h2>
+        <p>
+          Built with a relaxed silhouette, tactile finish, and a polished everyday attitude, this piece brings a refined edge to your wardrobe without sacrificing comfort. Pair it with clean denim, elevated essentials, or a structured outer layer for a sharp off-duty look.
+        </p>
+      </div>
+
+      <div class="spec-card">
+        <div>
+          <span>Material</span>
+          <strong>Premium cotton blend</strong>
+        </div>
+        <div>
+          <span>Fit</span>
+          <strong>Relaxed</strong>
+        </div>
+        <div>
+          <span>Shipping</span>
+          <strong>2-4 business days</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="similar-section" aria-labelledby="similar-items-title">
+      <div class="similar-header">
+        <div>
+          <p class="eyebrow">You may also like</p>
+          <h2 id="similar-items-title">Similar items</h2>
+        </div>
+        <a routerLink="/product-page">View all</a>
+      </div>
+
+      @if (similarItems.length) {
+        <div class="similar-grid">
+          @for (item of similarItems; track item._id) {
+            <article class="mini-card" [routerLink]="['/ProductDetail']" [queryParams]="{ product_id: item._id }">
+              <img [src]="item.image || '/Banner.png'" [alt]="item.title" />
+              <div class="mini-card__body">
+                <p>{{ item.category }}</p>
+                <h3>{{ item.title }}</h3>
+                <span>{{ item.price | currency }}</span>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  }
+</div>
 

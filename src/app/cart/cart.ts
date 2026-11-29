@@ -1,12 +1,11 @@
-import {  NgFor, NgIf , CurrencyPipe} from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { CartService } from '../service/cart-service';
 import { RouterLink,  } from '@angular/router'; 
-import { Nav } from '../nav/nav';
 
 @Component({
   selector: 'app-cart',
-  imports: [  NgFor, NgIf, CurrencyPipe , RouterLink, Nav ],
+  imports: [CurrencyPipe, RouterLink],
   templateUrl: './cart.html',
   styleUrl: './cart.css'
 })

@@ -1,0 +1,27 @@
+
+<main class="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 lg:px-10">
+  <header class="mb-8 flex flex-wrap items-end justify-between gap-5 border-b border-neutral-300 pb-6">
+    <div>
+      <p class="mb-2 text-xs font-bold uppercase text-neutral-500">Rockie / Saved pieces</p>
+      <h1 class="text-4xl font-bold uppercase text-neutral-950">Your wishlist</h1>
+    </div>
+    <a routerLink="/product-page" class="border-b border-neutral-900 pb-2 text-xs font-bold uppercase">Browse collection <span aria-hidden="true">↗</span></a>
+  </header>
+
+  @if (wishlistService.products$ | async; as products) {
+    @if (products.length) {
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        @for (product of products; track product._id || product.id) {
+          <app-content [product]="product" (OnAddToCart)="addToCart($event)"></app-content>
+        }
+      </div>
+    } @else {
+      <section class="wishlist-empty">
+        <p class="wishlist-empty-mark" aria-hidden="true">♡</p>
+        <h2>No saved pieces yet</h2>
+        <p>Tap the heart on a product to keep it close.</p>
+        <a routerLink="/product-page">Explore products <span aria-hidden="true">↗</span></a>
+      </section>
+    }
+  }
+</main>

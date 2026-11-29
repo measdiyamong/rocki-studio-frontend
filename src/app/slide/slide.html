@@ -1,0 +1,41 @@
+<div class="relative overflow-hidden w-full h-[500px]">
+  <!-- Slides -->
+  <div
+    *ngFor="let slide of slides; let i = index"
+    class="absolute inset-0 transition-opacity duration-1000 ease-in-out"
+    [ngClass]="{
+      'opacity-100 z-10': currentSlide === i,
+      'opacity-0 z-0': currentSlide !== i
+    }"
+  >
+    <img [src]="slide.image" class="w-full h-full object-cover" />
+  </div>
+
+  <!-- Navigation buttons -->
+  <button
+    (click)="prevSlide()"
+    class="absolute top-1/2 left-4 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full"
+  >
+    &#8592;
+  </button>
+  <button
+    (click)="nextSlide()"
+    class="absolute top-1/2 right-4 transform -translate-y-1/2 bg-black/50 text-white p-2 rounded-full"
+  >
+    &#8594;
+  </button>
+
+  <!-- Indicators (optional) -->
+  <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2">
+    <span
+      *ngFor="let slide of slides; index as i"
+      (click)="goToSlide(i)"
+      class="h-3 w-3 rounded-full cursor-pointer"
+      [ngClass]="{
+        'bg-white': currentSlide === i,
+        'bg-white/50': currentSlide !== i
+      }"
+    ></span>
+  </div>
+</div>
+

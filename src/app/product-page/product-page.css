@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+.catalog-shell {
+  padding-bottom: 4rem;
+}
+
+.catalog-header {
+  margin-bottom: 1.5rem;
+}
+
+.catalog-kicker {
+  letter-spacing: 0.12em;
+}
+
+.catalog-title {
+  letter-spacing: -0.06em;
+}
+
+.catalog-summary {
+  max-width: 26rem;
+  line-height: 1.5;
+}
+
+.catalog-toolbar {
+  padding: 0.5rem 0 0;
+}

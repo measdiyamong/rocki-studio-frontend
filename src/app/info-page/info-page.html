@@ -1,0 +1,22 @@
+
+<main class="info-page">
+  <header class="info-heading">
+    <p class="info-eyebrow">{{ content.eyebrow }}</p>
+    <h1>{{ content.title }}</h1>
+    <p class="info-intro">{{ content.intro }}</p>
+  </header>
+
+  <div class="info-sections">
+    @for (section of content.sections; track section.heading) {
+      <section class="info-section">
+        <h2>{{ section.heading }}</h2>
+        <p>{{ section.body }}</p>
+        @if (section.linkText && section.linkUrl) {
+          <a [href]="section.linkUrl">{{ section.linkText }} <span aria-hidden="true">↗</span></a>
+        }
+      </section>
+    }
+  </div>
+
+  <a class="info-shop-link" routerLink="/product-page">Return to the collection <span aria-hidden="true">↗</span></a>
+</main>

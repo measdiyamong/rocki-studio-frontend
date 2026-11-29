@@ -1,20 +1,136 @@
 
-  <app-nav></app-nav>
-    <div>
-    <img class="w-full h-72 md:h-[28rem] object-cover object-top" src="/Banner.png" alt="Banner">
-  </div>
-    <div class="text-center my-5">
-    <h1 class="text-xl md:text-3xl font-bold">READY-TO-WEAR</h1>
-    <!-- <p class="text-base md:text-lg text-blue-600 cursor-pointer">See more &gt;&gt;&gt;&gt;</p> -->
-  </div>
-  <div class="w-full max-w-7xl mx-auto px-10">
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-      @for(item of productService.getProduct(); track item.id) {
-        <app-content 
-          [product]="item"
-          (OnAddToCart)="addToCart($event)"
-          >
-        </app-content>
-      }
+<main class="home-shell">
+  <section class="hero-banner" aria-labelledby="season-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Autumn / Winter 2026</p>
+      <h1 id="season-title">Quiet luxury,<br> sharp attitude.</h1>
+      <p class="hero-text">
+        Elevated essentials designed for movement, structure, and statement dressing.
+        Discover polished silhouettes, tactile layers, and city-ready staples.
+      </p>
+
+      <div class="hero-actions">
+        <a class="primary-button" routerLink="/product-page">Shop new arrivals</a>
+        <a class="secondary-button" routerLink="/product-page">Explore lookbook</a>
+      </div>
+
     </div>
-  </div>
+
+    <div class="hero-visual" aria-label="Premium fashion campaign image">
+      <img
+        src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1600&q=80"
+        alt="Luxury model in a premium fashion campaign"
+        fetchpriority="high"
+      >
+    </div>
+  </section>
+
+  <section class="promo-bar" aria-label="Store announcements">
+    <span>Free express shipping over $150</span>
+    <span>Fresh editor picks every Friday</span>
+    <span>Secure checkout · easy 30-day returns</span>
+  </section>
+
+  <section class="shop-by-category" aria-labelledby="category-title">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow eyebrow--dark">Shop by mood</p>
+        <h2 id="category-title">Curated essentials</h2>
+      </div>
+      <a routerLink="/product-page">View all categories</a>
+    </div>
+
+    <div class="category-grid">
+      <a class="category-card category-card--one" routerLink="/product-page" [queryParams]="{ category: 'Outerwear' }">
+        <div class="category-card__text">
+          <span>01</span>
+          <h3>Outerwear</h3>
+        </div>
+      </a>
+
+      <a class="category-card category-card--two" routerLink="/product-page" [queryParams]="{ category: 'Denim' }">
+        <div class="category-card__text">
+          <span>02</span>
+          <h3>Denim</h3>
+        </div>
+      </a>
+
+      <a class="category-card category-card--three" routerLink="/product-page" [queryParams]="{ category: 'Accessories' }">
+        <div class="category-card__text">
+          <span>03</span>
+          <h3>Accessories</h3>
+        </div>
+      </a>
+
+      <a class="category-card category-card--four" routerLink="/product-page" [queryParams]="{ category: 'Essentials' }">
+        <div class="category-card__text">
+          <span>04</span>
+          <h3>Essentials</h3>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="editorial-story" aria-label="Luxury brand editorial feature">
+    <div class="story-image">
+      <img
+        src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80"
+        alt="Fashion editorial portrait"
+      >
+    </div>
+
+    <div class="story-copy">
+      <p class="eyebrow eyebrow--dark">Editorial note</p>
+      <h2>Designed for the city, built for confidence.</h2>
+      <p>
+        Refined silhouettes, soft tailoring, and elevated essentials come together in a collection
+        that feels polished, experimental, and effortless from morning to midnight.
+      </p>
+      <a class="primary-button primary-button--dark" routerLink="/product-page">Discover the edit</a>
+    </div>
+  </section>
+
+  <section class="featured" aria-labelledby="featured-title">
+    <div class="featured-heading">
+      <div>
+        <p class="eyebrow eyebrow--dark">Selected for you</p>
+        <h2 id="featured-title">New arrivals</h2>
+      </div>
+      <a class="featured-link" routerLink="/product-page">View all pieces <span aria-hidden="true">↗</span></a>
+    </div>
+
+    @let loading = (productService.loading$ | async);
+    @if (loading) {
+      <p class="catalog-status" role="status">Loading the latest pieces...</p>
+    } @else {
+      @let loadError = (productService.error$ | async);
+      @if (loadError) {
+        <div class="catalog-status" role="alert">
+          <p>{{ loadError }}</p>
+          <button type="button" (click)="productService.refreshProducts()">Try again</button>
+        </div>
+      } @else {
+        @let products = (productService.featuredProducts$ | async);
+        @if (products?.length) {
+          <div class="featured-grid">
+            @for(item of products; track item._id) {
+              <app-content
+                [product]="item"
+                (OnAddToCart)="addToCart($event)">
+              </app-content>
+            }
+          </div>
+        } @else {
+          <p class="catalog-status">No pieces are listed yet. Check back soon.</p>
+        }
+      }
+    }
+  </section>
+
+  <section class="service-strip" aria-label="Shopping benefits">
+    <p><span>01</span> Complimentary shipping over $150</p>
+    <p><span>02</span> Easy 30-day returns</p>
+    <p><span>03</span> Secure checkout, always</p>
+  </section>
+</main>
+

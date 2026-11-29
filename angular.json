@@ -26,6 +26,8 @@
             ],
             "styles": [
               "src/styles.css"
+            ],
+            "scripts": [
             ]
           },
           "configurations": {
@@ -38,8 +40,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "10kB",
+                  "maximumError": "12kB"
                 }
               ],
               "outputHashing": "all"
@@ -83,6 +85,8 @@
             ],
             "styles": [
               "src/styles.css"
+            ],
+            "scripts": [
             ]
           }
         }

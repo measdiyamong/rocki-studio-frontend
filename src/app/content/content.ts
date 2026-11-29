@@ -1,24 +1,29 @@
-import { JsonPipe } from '@angular/common';
 import { Component, Input, Output,EventEmitter } from '@angular/core';
 import { khCurrencyPipe } from '../pipe/currency-pipe';
-import { SumPipe } from '../pipe/sum-pipe';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { RouterLink } from '@angular/router';
+import { Product } from '../service/product-service';
+import { WishlistService } from '../service/wishlist-service';
 
 
 @Component({
   selector: 'app-content',
-  imports: [ JsonPipe, khCurrencyPipe, SumPipe, RouterOutlet,RouterLink],
+  imports: [khCurrencyPipe, RouterLink],
   templateUrl: './content.html',
   styleUrl: './content.css'
 })
 export class Content {
-  @Input() product: any = [];
-  @Output() OnAddToCart:any = new EventEmitter<any>();
+  constructor(public wishlistService: WishlistService) {}
+
+  @Input() product: Product | null = null;
+  @Output() OnAddToCart = new EventEmitter<Product>();
 
 
-  addToCart(product: any) {
-    console.log('Product added to cart from child:', product);
+  addToCart(product: Product) {
     this.OnAddToCart.emit(product);
+  }
+
+  toggleWishlist(product: Product): void {
+    this.wishlistService.toggle(product);
   }
   
 }

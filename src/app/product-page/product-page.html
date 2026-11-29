@@ -1,12 +1,58 @@
-<app-nav></app-nav>
-<div class="w-full max-w-7xl mx-auto mt-10 px-10">
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-      @for(item of productService.getProduct(); track item.id) {
-        <app-content 
-          [product]="item"
-          (OnAddToCart)="addToCart($event)"
-          >
-        </app-content>
-      }
+<main class="catalog-shell mx-auto w-full max-w-7xl px-5 pt-10 sm:px-8 lg:px-10">
+  <header class="catalog-header mb-8 flex flex-col gap-5 border-b border-neutral-300 pb-6 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="catalog-kicker mb-2 text-xs font-bold uppercase text-neutral-500">Rockie / All pieces</p>
+      <h1 class="catalog-title text-4xl font-bold uppercase text-neutral-950">Shop the collection</h1>
     </div>
-  </div>
+    <p class="catalog-summary text-sm text-neutral-600">Curated for everyday motion, clean silhouettes, and statement layers.</p>
+  </header>
+
+  @let loading = (productService.loading$ | async);
+  @if (loading) {
+    <p role="status" class="py-12 text-center">Loading products...</p>
+  } @else {
+    @let loadError = (productService.error$ | async);
+    @if (loadError) {
+      <div role="alert" class="py-12 text-center">
+        <p>{{ loadError }}</p>
+        <button type="button" class="mt-4 underline" (click)="productService.refreshProducts()">Try again</button>
+      </div>
+    } @else {
+      @let products = (productService.products$ | async);
+      @if (products) {
+        <section class="catalog-toolbar mb-7 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_220px]">
+          <label class="grid gap-1 text-xs font-semibold" for="product-search">
+            Search products
+            <input id="product-search" name="productSearch" type="search" [(ngModel)]="searchTerm" placeholder="Try hoodie, denim, accessories..." class="min-h-11 border border-neutral-300 bg-white px-3 text-sm font-normal outline-offset-2 focus:outline focus:outline-2 focus:outline-neutral-900">
+          </label>
+          <label class="grid gap-1 text-xs font-semibold" for="product-category">
+            Category
+            <select id="product-category" name="productCategory" [(ngModel)]="selectedCategory" class="min-h-11 border border-neutral-300 bg-white px-3 text-sm font-normal">
+              <option value="all">All categories</option>
+              @for (category of categories(products); track category) {
+                <option [value]="category">{{ category }}</option>
+              }
+            </select>
+          </label>
+        </section>
+
+        @let filteredProducts = filterProducts(products);
+        @if (filteredProducts.length) {
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            @for(item of filteredProducts; track item._id) {
+              <app-content
+                [product]="item"
+                (OnAddToCart)="addToCart($event)">
+              </app-content>
+            }
+          </div>
+        } @else {
+          <div class="py-16 text-center">
+            <p class="text-neutral-600">No products match those filters.</p>
+            <button type="button" class="mt-4 underline" (click)="searchTerm = ''; selectedCategory = 'all'">Clear filters</button>
+          </div>
+        }
+      }
+    }
+  }
+</main>

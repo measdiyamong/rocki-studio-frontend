@@ -1,8 +1,8 @@
-import { CurrencyPipe } from './currency-pipe';
+import { khCurrencyPipe } from './currency-pipe';
 
-describe('CurrencyPipe', () => {
+describe('khCurrencyPipe', () => {
   it('create an instance', () => {
-    const pipe = new CurrencyPipe();
+    const pipe = new khCurrencyPipe();
     expect(pipe).toBeTruthy();
   });
 });

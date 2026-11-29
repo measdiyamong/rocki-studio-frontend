@@ -1,28 +1,68 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-declare const axios: any;
+import { BehaviorSubject, catchError, finalize, map, Observable, of } from 'rxjs';
+
+export interface Product {
+  _id: string;
+  id?: string;
+  title: string;
+  price: number;
+  description?: string;
+  category?: string;
+  image?: string;
+  hoverImage?: string;
+  quantity?: number;
+  is_select?: boolean;
+}
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ProductService {
+  private readonly apiUrl = 'http://localhost:5000/api/products';
+  private productsSubject = new BehaviorSubject<Product[]>([]);
+  private readonly loadingSubject = new BehaviorSubject(true);
+  private readonly errorSubject = new BehaviorSubject<string | null>(null);
+  readonly products$ = this.productsSubject.asObservable();
+  readonly loading$ = this.loadingSubject.asObservable();
+  readonly error$ = this.errorSubject.asObservable();
+  readonly featuredProducts$ = this.products$.pipe(
+    map((products) => products.slice(0, 4))
+  );
 
-  constructor() { 
-
-    let ng_this = this;
-
-    axios.get('https://fakestoreapi.com/products')
-  .then(function (response:any) {
-    ng_this.products = response.data;
-    console.log(ng_this.products);
-  })
-  .catch(function (error:any) {
-    // handle error
-    console.log(error);
-  })
+  constructor(private http: HttpClient) {
+    this.refreshProducts();
   }
-  private products : any[] = [];
-  
-  getProduct():any { 
-    return this.products;
-  } 
+
+  refreshProducts(): void {
+    this.loadingSubject.next(true);
+    this.errorSubject.next(null);
+    this.http.get<Product[]>(this.apiUrl).pipe(
+      catchError((error) => {
+        console.error(error);
+        this.errorSubject.next('We could not load products. Check that the shop server is running, then try again.');
+        return of([]);
+      }),
+      finalize(() => this.loadingSubject.next(false))
+    ).subscribe((products) => {
+      this.productsSubject.next(products);
+    });
+  }
+
+  getProduct(): Product[] {
+    return this.productsSubject.value.slice(0, 4);
+  }
+
+  getProducts(): Observable<Product[]> {
+    return this.products$;
+  }
+
+  getProductById(id: string): Observable<Product | null> {
+    return this.http.get<Product>(`${this.apiUrl}/${id}`).pipe(
+      catchError((error) => {
+        console.error(error);
+        return of(null);
+      })
+    );
+  }
 }

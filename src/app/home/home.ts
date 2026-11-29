@@ -1,21 +1,19 @@
-import { Component , OnInit} from '@angular/core';
+import { Component } from '@angular/core';
 import { Content } from '../content/content';
-import { NgFor } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { CartService } from '../service/cart-service';
 import { ProductService } from '../service/product-service';
 import { RouterLink } from '@angular/router';
-import { Nav } from '../nav/nav';
 
 @Component({
   selector: 'app-home',
-  imports: [Content, NgFor, RouterLink, Nav],
+  imports: [Content, AsyncPipe, RouterLink],
   templateUrl: './home.html',
-  styleUrl: './home.css'
+  styleUrls: ['./home.css']
 })
 export class Home {
     constructor (public cartService: CartService, public productService: ProductService) {
     }
-
   protected title = 'ClotheShop';
 
     addToCart(product: any): void {

@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  min-height: 65vh;
+  background: #f4f3ef;
+}
+
+.wishlist-empty {
+  display: grid;
+  min-height: 340px;
+  justify-items: center;
+  align-content: center;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.wishlist-empty-mark {
+  margin: 0 0 10px;
+  color: #9e3442;
+  font-size: 42px;
+}
+
+.wishlist-empty h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.wishlist-empty > p:not(.wishlist-empty-mark) {
+  margin: 8px 0 20px;
+  color: #64645e;
+  font-size: 14px;
+}
+
+.wishlist-empty a {
+  padding-bottom: 7px;
+  border-bottom: 1px solid #101011;
+  color: #101011;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+}
