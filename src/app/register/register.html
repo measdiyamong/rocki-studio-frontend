@@ -1,81 +1,91 @@
-<main class="register-page">
-  <section class="register-editorial" aria-label="Rockie fashion collection">
+<main class="auth-page">
+  <section class="auth-visual" aria-label="ROCKIE collection editorial">
     <img
-      class="register-editorial__image"
-      src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1600&q=85"
-      alt="Model wearing a contemporary fashion look"
+      src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=85"
+      alt="Editorial fashion photograph"
     >
-    <div class="register-editorial__shade" aria-hidden="true"></div>
-    <a routerLink="/" class="register-wordmark">ROCKIE</a>
-    <div class="register-editorial__copy">
-      <p class="register-eyebrow">A considered wardrobe</p>
-      <h2>Find your<br>own uniform.</h2>
-      <p>Create an account for a more personal way to explore the collection.</p>
+    <div class="auth-visual__shade" aria-hidden="true"></div>
+    <a routerLink="/" class="auth-visual__brand">Rockie</a>
+    <div class="auth-visual__copy">
+      <p class="eyebrow eyebrow--light">A considered wardrobe</p>
+      <p class="auth-visual__quote">Find your<br>own uniform.</p>
+      <ul class="auth-perks">
+        @for (perk of perks; track perk) {
+          <li>{{ perk }}</li>
+        }
+      </ul>
     </div>
-    <span class="register-editorial__index">ROCKIE / 2026</span>
+    <span class="auth-visual__index">Rockie / 2026</span>
   </section>
 
-  <section class="register-panel" aria-labelledby="register-title">
-    <div class="register-form-wrap">
-      <section *ngIf="step === 2" class="register-success" aria-live="polite">
-        <p class="register-eyebrow register-eyebrow--dark">Almost there</p>
-        <h1 id="register-title">Check your inbox</h1>
-        <p class="register-success__email">{{ email }}</p>
-        <p class="register-success__copy">We sent a verification link to your email. Verify your account before signing in.</p>
-        <a routerLink="/login" class="register-submit register-submit--link">
-          <span>Go to sign in</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </section>
+  <section class="auth-panel" aria-labelledby="register-title">
+    <div class="auth-card">
 
-      <section *ngIf="step === 1">
-        <p class="register-eyebrow register-eyebrow--dark">Your account</p>
-        <h1 id="register-title">Create an account</h1>
-        <p class="register-intro">
-          Already a member?
-          <a routerLink="/login">Sign in</a>
-        </p>
-
-        <div *ngIf="error" class="register-error" role="alert">
-          <span aria-hidden="true">!</span>
-          <p>{{ error }}</p>
+      @if (step === 2) {
+        <div class="auth-card auth-card--center" aria-live="polite">
+          <div class="auth-status" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <p class="eyebrow">Almost there</p>
+          <h1 id="register-title">Check your inbox</h1>
+          <p class="auth-intro register-success-email">{{ email }}</p>
+          @if (emailSent) {
+            <p class="auth-intro">We sent a verification link to your email. Verify your account before signing in.</p>
+          } @else {
+            <p class="auth-intro">Your account is ready. Email delivery is not configured on this server yet — check the backend console for your verification link, or sign in now.</p>
+          }
+          <a routerLink="/login" class="btn btn--dark btn--block">Go to sign in</a>
         </div>
+      } @else {
 
-        <form (ngSubmit)="onSubmit()" class="register-form">
-          <div class="field-group">
+        <p class="eyebrow">Your account</p>
+        <h1 id="register-title">Create an account</h1>
+        <p class="auth-intro">Already a member? <a routerLink="/login">Sign in</a></p>
+
+        @if (error) {
+          <div class="auth-alert" role="alert">
+            <span aria-hidden="true">!</span>
+            <p>{{ error }}</p>
+          </div>
+        }
+
+        <form (ngSubmit)="onSubmit()" class="auth-form">
+          <div class="form-field">
             <label for="register-name">Full name</label>
             <input
               id="register-name"
               type="text"
-              [(ngModel)]="name"
               name="name"
+              [(ngModel)]="name"
               placeholder="Your name"
               autocomplete="name"
               required
             >
           </div>
 
-          <div class="field-group">
+          <div class="form-field">
             <label for="register-email">Email address</label>
             <input
               id="register-email"
               type="email"
-              [(ngModel)]="email"
               name="email"
+              [(ngModel)]="email"
               placeholder="you@example.com"
               autocomplete="email"
               required
             >
           </div>
 
-          <div class="field-group">
+          <div class="form-field">
             <label for="register-password">Password</label>
-            <div class="password-field">
+            <div class="password-wrap">
               <input
                 id="register-password"
                 [type]="showPassword ? 'text' : 'password'"
-                [(ngModel)]="password"
                 name="password"
+                [(ngModel)]="password"
                 placeholder="At least 6 characters and a number"
                 autocomplete="new-password"
                 required
@@ -86,37 +96,32 @@
                 (click)="showPassword = !showPassword"
                 [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
               >
-                <svg *ngIf="!showPassword" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" />
-                  <circle cx="12" cy="12" r="2.7" />
-                </svg>
-                <svg *ngIf="showPassword" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 3l18 18M10.6 6.2A10 10 0 0 1 12 6c6.1 0 9.5 6 9.5 6a15 15 0 0 1-3.1 3.7M6.2 6.8C3.8 8.2 2.5 12 2.5 12s3.4 6 9.5 6a9 9 0 0 0 3.1-.5" />
-                  <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
-                </svg>
+                {{ showPassword ? 'Hide' : 'Show' }}
               </button>
             </div>
-            <div *ngIf="password" class="password-strength">
-              <div class="strength-meter" [attr.data-strength]="passwordStrength" aria-hidden="true">
-                <span *ngFor="let segment of [1, 2, 3, 4, 5]" [class.is-active]="segment <= passwordStrength"></span>
+            @if (password) {
+              <div class="strength-row">
+                <div class="strength-meter" [attr.data-strength]="passwordStrength" aria-hidden="true">
+                  @for (segment of [1, 2, 3, 4, 5]; track segment) {
+                    <span [class.is-active]="segment <= passwordStrength"></span>
+                  }
+                </div>
+                <small>{{ strengthLabel }}</small>
               </div>
-              <span>{{ strengthLabel }}</span>
-            </div>
+            }
           </div>
 
-          <div class="field-group">
+          <div class="form-field">
             <label for="register-confirm">Confirm password</label>
-            <div class="password-field">
+            <div class="password-wrap">
               <input
                 id="register-confirm"
                 [type]="showConfirm ? 'text' : 'password'"
-                [(ngModel)]="confirmPassword"
                 name="confirmPassword"
+                [(ngModel)]="confirmPassword"
                 placeholder="Re-enter your password"
                 autocomplete="new-password"
                 required
-                [class.is-invalid]="confirmPassword && confirmPassword !== password"
-                [class.is-valid]="confirmPassword && confirmPassword === password"
               >
               <button
                 type="button"
@@ -124,32 +129,18 @@
                 (click)="showConfirm = !showConfirm"
                 [attr.aria-label]="showConfirm ? 'Hide confirmation password' : 'Show confirmation password'"
               >
-                <svg *ngIf="!showConfirm" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" />
-                  <circle cx="12" cy="12" r="2.7" />
-                </svg>
-                <svg *ngIf="showConfirm" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 3l18 18M10.6 6.2A10 10 0 0 1 12 6c6.1 0 9.5 6 9.5 6a15 15 0 0 1-3.1 3.7M6.2 6.8C3.8 8.2 2.5 12 2.5 12s3.4 6 9.5 6a9 9 0 0 0 3.1-.5" />
-                  <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
-                </svg>
+                {{ showConfirm ? 'Hide' : 'Show' }}
               </button>
             </div>
           </div>
 
-          <p class="register-terms">
-            By creating an account, you agree to our
-            <a routerLink="/faq">Terms &amp; Privacy Policy</a>.
-          </p>
-
-          <button type="submit" class="register-submit" [disabled]="loading">
-            <svg *ngIf="loading" class="register-spinner" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-            </svg>
-            <span>{{ loading ? 'Creating account...' : 'Create account' }}</span>
-            <span aria-hidden="true">→</span>
+          <button type="submit" class="btn btn--dark btn--block" [disabled]="loading">
+            {{ loading ? 'Creating account…' : 'Create account' }}
           </button>
         </form>
-      </section>
+
+        <p class="auth-terms">By creating an account, you agree to our <a routerLink="/faq">Terms & Privacy Policy</a>.</p>
+      }
     </div>
   </section>
 </main>

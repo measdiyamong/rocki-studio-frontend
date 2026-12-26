@@ -1,12 +1,15 @@
 import { Component } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { CartService } from '../service/cart-service';
 import { ProductService } from '../service/product-service';
-import { RouterLink } from '@angular/router';
+import { AuthService } from '../service/auth-service';
 
 interface NavMenuItem {
   label: string;
   route: string;
-  category?: string;
+  queryParams?: Record<string, string>;
 }
 
 interface NavMenuSection {
@@ -16,38 +19,53 @@ interface NavMenuSection {
 
 @Component({
   selector: 'app-nav',
-  imports: [RouterLink],
+  imports: [RouterLink, AsyncPipe, FormsModule],
   templateUrl: './nav.html',
   styleUrl: './nav.css'
 })
 export class Nav {
   is_show = false;
+  searchOpen = false;
+  searchTerm = '';
 
-  menuSections: NavMenuSection[] = [
+  readonly categoryMenu: NavMenuItem[] = [
+    { label: 'Hoodies', route: '/product-page', queryParams: { category: 'Hoodies' } },
+    { label: 'T-Shirts', route: '/product-page', queryParams: { category: 'T-Shirts' } },
+    { label: 'Jackets', route: '/product-page', queryParams: { category: 'Jackets' } },
+    { label: 'Denim', route: '/product-page', queryParams: { category: 'Denim' } },
+    { label: 'Trousers', route: '/product-page', queryParams: { category: 'Trousers' } },
+    { label: 'Accessories', route: '/product-page', queryParams: { category: 'Accessories' } },
+  ];
+
+  readonly menuSections: NavMenuSection[] = [
     {
       label: 'Shop',
       items: [
-        { label: 'All products', route: '/product-page', category: 'all' },
-        { label: 'Hoodies', route: '/product-page', category: 'hoodies' },
-        { label: 'Jackets', route: '/product-page', category: 'jackets' },
-        { label: 'Denim', route: '/product-page', category: 'denim' },
-        { label: 'Accessories', route: '/product-page', category: 'accessories' },
-        { label: 'T-Shirts', route: '/product-page', category: 't-shirts' },
-        { label: 'Trousers', route: '/product-page', category: 'trousers' }
-      ]
+        { label: 'New In', route: '/product-page', queryParams: { sort: 'newest' } },
+        { label: 'Men', route: '/product-page', queryParams: { gender: 'men' } },
+        { label: 'Women', route: '/product-page', queryParams: { gender: 'women' } },
+        { label: 'All Products', route: '/product-page' },
+      ],
     },
     {
       label: 'Collections',
-      items: [
-        { label: 'New arrivals', route: '/product-page' },
-        { label: 'Everyday layers', route: '/product-page', category: 'hoodies' },
-        { label: 'Statement outerwear', route: '/product-page', category: 'jackets' },
-        { label: 'Core essentials', route: '/product-page', category: 'accessories' }
-      ]
-    }
+      items: this.categoryMenu,
+    },
   ];
 
-  constructor(public cartService: CartService, public productService: ProductService) {}
+  readonly helpMenu: NavMenuItem[] = [
+    { label: 'About', route: '/about' },
+    { label: 'Contact', route: '/contact' },
+    { label: 'FAQ', route: '/faq' },
+    { label: 'Returns', route: '/returns' },
+  ];
+
+  constructor(
+    public cartService: CartService,
+    public productService: ProductService,
+    public authService: AuthService,
+    private router: Router
+  ) {}
 
   toggleMenu(): void {
     this.is_show = !this.is_show;
@@ -55,5 +73,25 @@ export class Nav {
 
   closeMenu(): void {
     this.is_show = false;
+  }
+
+  toggleSearch(): void {
+    this.searchOpen = !this.searchOpen;
+  }
+
+  closeSearch(): void {
+    this.searchOpen = false;
+  }
+
+  onSearchSubmit(): void {
+    const term = this.searchTerm.trim();
+    if (!term) return;
+    this.closeSearch();
+    this.router.navigate(['/product-page'], { queryParams: { search: term } });
+  }
+
+  logout(): void {
+    this.closeMenu();
+    this.authService.logout();
   }
 }

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Content } from '../content/content';
+import { Content, QuickAddPayload } from '../content/content';
 import { AsyncPipe } from '@angular/common';
 import { CartService } from '../service/cart-service';
 import { ProductService } from '../service/product-service';
@@ -12,16 +12,11 @@ import { RouterLink } from '@angular/router';
   styleUrls: ['./home.css']
 })
 export class Home {
-    constructor (public cartService: CartService, public productService: ProductService) {
-    }
-  protected title = 'ClotheShop';
+  protected readonly title = 'ClotheShop';
 
-    addToCart(product: any): void {
-       this.cartService.addToCart(product);
-    } 
-      is_show: boolean = false;
-    toggleMenu():void {
-      this.is_show = !this.is_show;
-    }
-}    
+  constructor(public cartService: CartService, public productService: ProductService) {}
 
+  addToCart(payload: QuickAddPayload): void {
+    this.cartService.addToCart(payload.product, { size: payload.size, color: payload.color });
+  }
+}

@@ -1,16 +1,15 @@
-
-<main class="checkout-page">
-  <div class="checkout-heading">
-    <p class="checkout-eyebrow">Rockie / Your bag</p>
-    <h1>Your selection</h1>
-    <p>Choose the pieces you want, then confirm your delivery details.</p>
-  </div>
+<main class="checkout-page shell">
+  <header class="checkout-heading">
+    <p class="eyebrow">Your bag</p>
+    <h1>Checkout</h1>
+    <p class="checkout-intro">Review your pieces, confirm delivery details, and pay on arrival.</p>
+  </header>
 
   @if (allCartItems.length === 0) {
     <section class="checkout-empty">
       <h2>Your bag is empty</h2>
       <p>Discover pieces from the current collection.</p>
-      <a routerLink="/product-page">Browse the collection <span aria-hidden="true">↗</span></a>
+      <a routerLink="/product-page" class="btn btn--dark">Browse the collection</a>
     </section>
   } @else {
     <form class="checkout-layout" [formGroup]="form" (ngSubmit)="placeOrder()" novalidate>
@@ -22,7 +21,7 @@
             <p>{{ allCartItems.length }} {{ allCartItems.length === 1 ? 'piece' : 'pieces' }}</p>
           </div>
           <div class="checkout-bag-list">
-            @for (item of allCartItems; track item._id || item.id) {
+            @for (item of allCartItems; track item.key) {
               <article class="checkout-bag-item">
                 <input
                   class="checkout-item-select"
@@ -33,9 +32,12 @@
                 >
                 <img [src]="item.image || '/Banner.png'" [alt]="item.title">
                 <div class="checkout-bag-item__info">
-                  <p class="checkout-bag-item__category">{{ item.category || 'Essentials' }}</p>
+                  <p class="checkout-bag-item__category">{{ item.category || 'Collection' }}</p>
                   <h3>{{ item.title }}</h3>
-                  <p class="checkout-bag-item__price">{{ item.price | currency }}</p>
+                  @if (item.size || item.color) {
+                    <p class="checkout-bag-item__variant">{{ item.color }}@if (item.size && item.color) { · }{{ item.size }}</p>
+                  }
+                  <p class="checkout-bag-item__price">{{ item.price | currency:'USD':'symbol':'1.0-2' }}</p>
                   <div class="checkout-quantity" [attr.aria-label]="'Quantity for ' + item.title">
                     <button
                       type="button"
@@ -52,7 +54,7 @@
                   </div>
                 </div>
                 <div class="checkout-bag-item__end">
-                  <strong>{{ item.price * item.quantity | currency }}</strong>
+                  <strong>{{ item.price * item.quantity | currency:'USD':'symbol':'1.0-2' }}</strong>
                   <button type="button" class="checkout-remove" (click)="cartService.removeItem(item)">Remove</button>
                 </div>
               </article>
@@ -124,11 +126,14 @@
       <aside class="checkout-summary">
         <h2>Your order</h2>
         <div class="checkout-items">
-          @for (item of cartItems; track item._id || item.id) {
+          @for (item of cartItems; track item.key) {
             <div class="checkout-item">
               <img [src]="item.image || '/Banner.png'" [alt]="item.title">
-              <div><h3>{{ item.title }}</h3><p>Qty {{ item.quantity }}</p></div>
-              <strong>{{ item.price * item.quantity | currency }}</strong>
+              <div>
+                <h3>{{ item.title }}</h3>
+                <p>Qty {{ item.quantity }}@if (item.size) { · Size {{ item.size }} }</p>
+              </div>
+              <strong>{{ item.price * item.quantity | currency:'USD':'symbol':'1.0-2' }}</strong>
             </div>
           }
           @if (cartItems.length === 0) {
@@ -136,13 +141,13 @@
           }
         </div>
         <div class="checkout-totals">
-          <p><span>Subtotal</span><span>{{ subtotal | currency }}</span></p>
-          <p><span>Delivery</span><span>{{ shipping === 0 ? 'Free' : (shipping | currency) }}</span></p>
-          <p class="checkout-total"><span>Total</span><span>{{ total | currency }}</span></p>
+          <p><span>Subtotal</span><span>{{ subtotal | currency:'USD':'symbol':'1.0-2' }}</span></p>
+          <p><span>Delivery</span><span>{{ shipping === 0 ? 'Free' : (shipping | currency:'USD':'symbol':'1.0-2') }}</span></p>
+          <p class="checkout-total"><span>Total</span><span>{{ total | currency:'USD':'symbol':'1.0-2' }}</span></p>
         </div>
         @if (errorMessage) { <p class="checkout-error" role="alert">{{ errorMessage }}</p> }
-        <button class="checkout-submit" type="submit" [disabled]="submitting || cartItems.length === 0">
-          {{ submitting ? 'Placing order...' : 'Place order' }} <span aria-hidden="true">↗</span>
+        <button class="btn btn--dark btn--block checkout-submit" type="submit" [disabled]="submitting || cartItems.length === 0">
+          {{ submitting ? 'Placing order…' : 'Place order' }}
         </button>
         <p class="checkout-safe-note">No card details are collected for cash-on-delivery orders.</p>
       </aside>

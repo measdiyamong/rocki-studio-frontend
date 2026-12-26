@@ -1,142 +1,246 @@
+<div class="detail-page">
 
-
-<div class="product-page-shell">
   @if (loading) {
-    <p class="product-state">Loading product...</p>
+    <div class="shell detail-skeleton">
+      <div class="skeleton detail-skeleton__media"></div>
+      <div class="detail-skeleton__info">
+        <div class="skeleton detail-skeleton__line"></div>
+        <div class="skeleton detail-skeleton__line detail-skeleton__line--lg"></div>
+        <div class="skeleton detail-skeleton__line detail-skeleton__line--short"></div>
+        <div class="skeleton detail-skeleton__btn"></div>
+      </div>
+    </div>
   }
 
   @if (error) {
-    <div class="product-state product-state--error">
+    <div class="shell detail-error">
       <p>{{ error }}</p>
-      <button routerLink="/product-page" class="back-button">Back to products</button>
+      <a routerLink="/product-page" class="btn btn--outline">Back to products</a>
     </div>
   }
 
   @if (product) {
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a routerLink="/">Home</a>
-      <span>/</span>
-      <a routerLink="/product-page">Products</a>
-      <span>/</span>
-      <span>{{ product.title }}</span>
-    </nav>
+    <main class="shell detail-main">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a>
+        <span>/</span>
+        <a routerLink="/product-page">Shop</a>
+        @if (product.category) {
+          <span>/</span>
+          <a routerLink="/product-page" [queryParams]="{ category: product.category }">{{ product.category }}</a>
+        }
+        <span>/</span>
+        <span>{{ product.title }}</span>
+      </nav>
 
-    <section class="product-detail" aria-label="Product details">
-      <div class="gallery-panel">
-        <div class="gallery-main">
-          <img [src]="gallery[0] || product.image || '/Banner.png'" [alt]="product.title" />
-        </div>
-        <div class="gallery-thumbs" aria-label="More product photos">
-          @for (image of gallery; track image; let idx = $index) {
-            <button type="button" class="thumb-button" [class.is-active]="idx === 0" [attr.aria-label]="'View product image ' + (idx + 1)">
-              <img [src]="image" [alt]="product.title + ' view ' + idx" />
-            </button>
+      <div class="detail-layout">
+        <!-- ── Gallery ─────────────────────────────── -->
+        <section class="detail-gallery" aria-label="Product gallery">
+          <div class="detail-gallery__main">
+            <img [src]="gallery[selectedImage] || product.image || '/Banner.png'" [alt]="product.title">
+          </div>
+          @if (gallery.length > 1) {
+            <div class="detail-gallery__thumbs" aria-label="Product photos">
+              @for (image of gallery; track image; let idx = $index) {
+                <button
+                  type="button"
+                  class="detail-thumb"
+                  [class.is-active]="selectedImage === idx"
+                  (click)="selectImage(idx)"
+                  [attr.aria-label]="'View photo ' + (idx + 1)">
+                  <img [src]="image" [alt]="product.title + ' view ' + (idx + 1)">
+                </button>
+              }
+            </div>
           }
-        </div>
-      </div>
+        </section>
 
-      <div class="product-panel">
-        <p class="eyebrow">{{ product.category || 'Essential wardrobe' }}</p>
-        <h1>{{ product.title }}</h1>
-        <div class="price-row">
-          <span class="price">{{ product.price | currency }}</span>
-          <span class="meta">Free shipping and returns</span>
-        </div>
-
-        <div class="summary-block">
-          <p>{{ product.description }}</p>
-        </div>
-
-        <div class="selector-block">
-          <div class="selector-header">
-            <span>Colour</span>
-            <span>{{ selectedColor }}</span>
+        <!-- ── Info ────────────────────────────────── -->
+        <section class="detail-info" aria-label="Product details">
+          <p class="eyebrow">{{ product.category || 'Collection' }}</p>
+          <h1 class="detail-title">{{ product.title }}</h1>
+          <div class="detail-pricing">
+            <span class="detail-price">{{ product.price | currency:'USD':'symbol':'1.0-2' }}</span>
+            <span class="detail-price-local">{{ product.price | khcurrency }}</span>
           </div>
-          <div class="option-list" role="listbox" aria-label="Select color">
-            @for (color of colorOptions; track color) {
-              <button type="button" class="option-chip" [class.is-selected]="selectedColor === color" (click)="selectedColor = color">
-                {{ color }}
-              </button>
-            }
-          </div>
-        </div>
 
-        <div class="selector-block">
-          <div class="selector-header">
-            <span>Size</span>
-            <span>{{ selectedSize }}</span>
-          </div>
-          <div class="option-list" role="listbox" aria-label="Select size">
-            @for (size of sizeOptions; track size) {
-              <button type="button" class="option-chip" [class.is-selected]="selectedSize === size" (click)="selectedSize = size">
-                {{ size }}
-              </button>
-            }
-          </div>
-        </div>
+          <p class="detail-summary">{{ product.description }}</p>
 
-        <div class="action-row">
-          <button type="button" class="primary-button" (click)="addToCart(product)">Add to bag</button>
-          <button type="button" class="secondary-button">Save for later</button>
-        </div>
-
-        <ul class="feature-list">
-          <li>Italian-inspired construction</li>
-          <li>Premium cotton blend</li>
-          <li>Designed for all-day comfort</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="details-section" aria-label="Product information">
-      <div class="details-copy">
-        <p class="eyebrow">Crafted for movement</p>
-        <h2>Made to live in.</h2>
-        <p>
-          Built with a relaxed silhouette, tactile finish, and a polished everyday attitude, this piece brings a refined edge to your wardrobe without sacrificing comfort. Pair it with clean denim, elevated essentials, or a structured outer layer for a sharp off-duty look.
-        </p>
-      </div>
-
-      <div class="spec-card">
-        <div>
-          <span>Material</span>
-          <strong>Premium cotton blend</strong>
-        </div>
-        <div>
-          <span>Fit</span>
-          <strong>Relaxed</strong>
-        </div>
-        <div>
-          <span>Shipping</span>
-          <strong>2-4 business days</strong>
-        </div>
-      </div>
-    </section>
-
-    <section class="similar-section" aria-labelledby="similar-items-title">
-      <div class="similar-header">
-        <div>
-          <p class="eyebrow">You may also like</p>
-          <h2 id="similar-items-title">Similar items</h2>
-        </div>
-        <a routerLink="/product-page">View all</a>
-      </div>
-
-      @if (similarItems.length) {
-        <div class="similar-grid">
-          @for (item of similarItems; track item._id) {
-            <article class="mini-card" [routerLink]="['/ProductDetail']" [queryParams]="{ product_id: item._id }">
-              <img [src]="item.image || '/Banner.png'" [alt]="item.title" />
-              <div class="mini-card__body">
-                <p>{{ item.category }}</p>
-                <h3>{{ item.title }}</h3>
-                <span>{{ item.price | currency }}</span>
+          @if (product.colors?.length) {
+            <div class="detail-block">
+              <div class="detail-block__head">
+                <span>Colour</span>
+                <span class="detail-block__value">{{ selectedColor }}</span>
               </div>
-            </article>
+              <div class="detail-swatches">
+                @for (color of product.colors; track color) {
+                  <button
+                    type="button"
+                    class="detail-swatch"
+                    [class.is-active]="selectedColor === color"
+                    [style.background]="colorHex(color)"
+                    [title]="color"
+                    [attr.aria-label]="'Select colour ' + color"
+                    (click)="selectedColor = color">
+                  </button>
+                }
+              </div>
+            </div>
           }
-        </div>
+
+          @if (product.sizes?.length) {
+            <div class="detail-block">
+              <div class="detail-block__head">
+                <span>Size</span>
+                <button type="button" class="detail-sizeguide" (click)="sizeGuideOpen = true">Size guide</button>
+              </div>
+              <div class="detail-sizes">
+                @for (size of product.sizes; track size) {
+                  <button
+                    type="button"
+                    class="detail-size"
+                    [class.is-active]="selectedSize === size"
+                    (click)="selectedSize = size; variantError = ''">
+                    {{ size }}
+                  </button>
+                }
+              </div>
+              @if (variantError) {
+                <p class="detail-variant-error" role="alert">{{ variantError }}</p>
+              }
+            </div>
+          }
+
+          <div class="detail-actions">
+            <div class="detail-quantity" aria-label="Quantity">
+              <button type="button" (click)="decreaseQuantity()" [disabled]="quantity <= 1" aria-label="Decrease quantity">−</button>
+              <span>{{ quantity }}</span>
+              <button type="button" (click)="increaseQuantity()" [disabled]="quantity >= 20" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="btn btn--dark detail-add" (click)="addToBag()">Add to bag</button>
+            <button
+              type="button"
+              class="detail-wishlist"
+              [class.is-saved]="wishlistService.isSaved(product)"
+              [attr.aria-pressed]="wishlistService.isSaved(product)"
+              (click)="wishlistService.toggle(product)"
+              [attr.aria-label]="wishlistService.isSaved(product) ? 'Remove from wishlist' : 'Save to wishlist'">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M12 20.3 4.9 13a4.7 4.7 0 0 1 0-6.6 4.5 4.5 0 0 1 6.5 0l.6.6.6-.6a4.5 4.5 0 0 1 6.5 0 4.7 4.7 0 0 1 0 6.6Z"/>
+              </svg>
+              <span>{{ wishlistService.isSaved(product) ? 'Saved' : 'Save' }}</span>
+            </button>
+          </div>
+
+          <ul class="detail-usp">
+            <li>Complimentary shipping on orders over $100</li>
+            <li>Cash on delivery available</li>
+            <li>30-day returns on unworn pieces</li>
+          </ul>
+
+          <!-- ── Accordions ──────────────────────── -->
+          <div class="detail-accordions">
+            <div class="accordion">
+              <button type="button" class="accordion__head" (click)="togglePanel('description')" [attr.aria-expanded]="isPanelOpen('description')">
+                <span>Description</span>
+                <span class="accordion__icon" aria-hidden="true">{{ isPanelOpen('description') ? '−' : '+' }}</span>
+              </button>
+              @if (isPanelOpen('description')) {
+                <div class="accordion__body">
+                  <p>{{ product.description }}</p>
+                </div>
+              }
+            </div>
+
+            <div class="accordion">
+              <button type="button" class="accordion__head" (click)="togglePanel('materials')" [attr.aria-expanded]="isPanelOpen('materials')">
+                <span>Materials & care</span>
+                <span class="accordion__icon" aria-hidden="true">{{ isPanelOpen('materials') ? '−' : '+' }}</span>
+              </button>
+              @if (isPanelOpen('materials')) {
+                <div class="accordion__body">
+                  @if (product.material) {
+                    <p><strong>Material.</strong> {{ product.material }}</p>
+                  }
+                  @if (product.care) {
+                    <p><strong>Care.</strong> {{ product.care }}</p>
+                  }
+                  @if (!product.material && !product.care) {
+                    <p>Product composition details are available on request from client care.</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="accordion">
+              <button type="button" class="accordion__head" (click)="togglePanel('delivery')" [attr.aria-expanded]="isPanelOpen('delivery')">
+                <span>Delivery & returns</span>
+                <span class="accordion__icon" aria-hidden="true">{{ isPanelOpen('delivery') ? '−' : '+' }}</span>
+              </button>
+              @if (isPanelOpen('delivery')) {
+                <div class="accordion__body">
+                  <p><strong>Delivery.</strong> 2–4 business days for Phnom Penh, 3–7 days nationwide. Complimentary shipping on orders over $100; otherwise a $7.99 flat rate applies.</p>
+                  <p><strong>Returns.</strong> Unworn pieces can be returned within 30 days of delivery with the original packaging.</p>
+                  <p><strong>Payment.</strong> Cash on delivery is currently available.</p>
+                </div>
+              }
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ── Related ─────────────────────────────── -->
+      @if (similarItems.length) {
+        <section class="detail-related" aria-labelledby="related-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Complete the look</p>
+              <h2 id="related-title">You may also like</h2>
+            </div>
+            <a class="text-link" routerLink="/product-page">View all</a>
+          </div>
+          <div class="related-grid">
+            @for (item of similarItems; track item._id) {
+              <app-content [product]="item" (OnAddToCart)="addToCartFromCard($event)"></app-content>
+            }
+          </div>
+        </section>
       }
-    </section>
+    </main>
+  }
+
+  <!-- ── Size guide modal ──────────────────────────── -->
+  @if (sizeGuideOpen) {
+    <div class="modal-backdrop" (click)="sizeGuideOpen = false" aria-hidden="true"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Size guide">
+      <header class="modal__head">
+        <h2>Size guide</h2>
+        <button type="button" class="modal__close" (click)="sizeGuideOpen = false" aria-label="Close size guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </header>
+      <div class="modal__body">
+        <p class="modal__note">Measurements in centimetres, based on a regular fit. If you are between sizes, we recommend sizing up.</p>
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th scope="col">Size</th>
+              <th scope="col">Chest</th>
+              <th scope="col">Waist</th>
+              <th scope="col">Length</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>XS</td><td>88 – 92</td><td>72 – 76</td><td>64</td></tr>
+            <tr><td>S</td><td>92 – 96</td><td>76 – 80</td><td>66</td></tr>
+            <tr><td>M</td><td>96 – 100</td><td>80 – 86</td><td>68</td></tr>
+            <tr><td>L</td><td>100 – 106</td><td>86 – 92</td><td>70</td></tr>
+            <tr><td>XL</td><td>106 – 112</td><td>92 – 98</td><td>72</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   }
 </div>
-

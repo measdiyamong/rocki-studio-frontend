@@ -6,9 +6,12 @@ import { ProductPage } from './product-page/product-page';
 import { LoginComponent } from './login/login';
 import { Register } from './register/register';
 import { ForgotPassword } from './forgot-password/forgot-password';
+import { VerifyEmail } from './verify-email/verify-email';
+import { ResetPassword } from './reset-password/reset-password';
 import { InfoPage } from './info-page/info-page';
 import { OrderComplete } from './order-complete/order-complete';
 import { Wishlist } from './wishlist/wishlist';
+import { authGuard } from './guards/auth-guard';
 
 export const routes: Routes = [
     {
@@ -26,7 +29,8 @@ export const routes: Routes = [
     },
     {
         path: 'checkout',
-        component: Checkout
+        component: Checkout,
+        canActivate: [authGuard]
     },
     {
         path: 'product-page',
@@ -43,6 +47,14 @@ export const routes: Routes = [
     {
         path: 'forgot-password',
         component: ForgotPassword
+    },
+    {
+        path: 'verify-email',
+        component: VerifyEmail
+    },
+    {
+        path: 'reset-password',
+        component: ResetPassword
     },
     {
         path: 'contact',
@@ -70,10 +82,12 @@ export const routes: Routes = [
     },
     {
         path: 'wishlist',
-        component: Wishlist
+        component: Wishlist,
+        canActivate: [authGuard]
+    },
+    {
+        path: '**',
+        redirectTo: ''
     }
 
 ];
-
-
-

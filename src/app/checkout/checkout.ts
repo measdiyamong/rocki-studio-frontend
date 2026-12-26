@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { CartService } from '../service/cart-service';
+import { CartItem, CartService } from '../service/cart-service';
 import { CurrencyPipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -16,10 +16,17 @@ export class Checkout {
   private readonly formBuilder = inject(FormBuilder);
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
-  readonly allCartItems = this.cartService.getCartItem();
-  get cartItems() {
+
+  allCartItems: CartItem[] = [];
+
+  constructor() {
+    this.cartService.items$.subscribe(items => (this.allCartItems = items));
+  }
+
+  get cartItems(): CartItem[] {
     return this.allCartItems.filter(item => item.is_select);
   }
+
   readonly form = this.formBuilder.group({
     name: ['', [Validators.required, Validators.maxLength(100)]],
     email: ['', [Validators.required, Validators.email]],
@@ -66,12 +73,14 @@ export class Checkout {
         postalCode: value.postalCode,
       },
       items: this.cartItems.map(item => ({
-        productId: item._id || item.id,
+        productId: item._id,
         quantity: item.quantity,
+        size: item.size,
+        color: item.color,
       })),
     }).subscribe({
       next: response => {
-        this.cartService.completeOrder(this.cartItems.map(item => item._id || item.id));
+        this.cartService.completeOrder(this.cartItems);
         this.router.navigate(['/order-complete', response.order.id]);
       },
       error: error => {
@@ -80,5 +89,4 @@ export class Checkout {
       },
     });
   }
-
 }

@@ -1,0 +1,231 @@
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(17, 17, 17, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  width: min(27.5rem, 94vw);
+  height: 100dvh;
+  background: #ffffff;
+  box-shadow: -30px 0 60px -30px rgba(17, 17, 17, 0.4);
+  transform: translateX(102%);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cart-drawer.is-open {
+  transform: translateX(0);
+}
+
+/* ── Head ─────────────────────────────────────────── */
+.cart-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 1.5rem;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.1);
+}
+
+.cart-drawer__head h2 {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.cart-drawer__head h2 span {
+  color: #888888;
+  font-weight: 400;
+}
+
+.cart-drawer__close {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  color: #111111;
+  transition: opacity 0.2s ease;
+}
+
+.cart-drawer__close svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.cart-drawer__close:hover {
+  opacity: 0.6;
+}
+
+/* ── Empty ───────────────────────────────────────── */
+.cart-drawer__empty {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  align-content: center;
+  gap: 1.1rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.cart-drawer__empty svg {
+  width: 3rem;
+  height: 3rem;
+  color: #c9c1b2;
+}
+
+.cart-drawer__empty p {
+  color: #888888;
+  font-size: 0.88rem;
+}
+
+/* ── Items ───────────────────────────────────────── */
+.cart-drawer__items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.1rem 1.5rem;
+  display: grid;
+  gap: 1.15rem;
+  align-content: start;
+}
+
+.drawer-item {
+  display: grid;
+  grid-template-columns: 4.4rem 1fr auto;
+  gap: 0.9rem;
+}
+
+.drawer-item img {
+  width: 4.4rem;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #e9e4da;
+}
+
+.drawer-item__info {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.drawer-item__info h3 {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.drawer-item__variant {
+  color: #888888;
+  font-size: 0.72rem;
+}
+
+.drawer-item__price {
+  font-size: 0.78rem;
+}
+
+.drawer-item__qty {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 0.35rem;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+}
+
+.drawer-item__qty button {
+  width: 1.9rem;
+  height: 1.75rem;
+  color: #111111;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+}
+
+.drawer-item__qty button:hover:not(:disabled) {
+  background: #f7f6f2;
+}
+
+.drawer-item__qty button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.drawer-item__qty span {
+  min-width: 2rem;
+  text-align: center;
+  font-size: 0.78rem;
+}
+
+.drawer-item__end {
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  justify-items: end;
+}
+
+.drawer-item__end strong {
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.drawer-item__remove {
+  color: #888888;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.drawer-item__remove:hover {
+  color: #111111;
+}
+
+/* ── Foot ─────────────────────────────────────────── */
+.cart-drawer__foot {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.3rem 1.5rem 1.6rem;
+  border-top: 1px solid rgba(17, 17, 17, 0.1);
+  background: #ffffff;
+}
+
+.drawer-totals p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.drawer-totals__note {
+  margin-top: 0.3rem;
+  color: #888888;
+  font-size: 0.7rem;
+}
+
+.cart-drawer__continue {
+  color: #888888;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.cart-drawer__continue:hover {
+  color: #111111;
+}

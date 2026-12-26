@@ -1,0 +1,56 @@
+<main class="auth-page">
+  <section class="auth-visual" aria-label="ROCKIE collection editorial">
+    <img
+      src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1400&q=85"
+      alt="Editorial fashion photograph"
+    >
+    <div class="auth-visual__shade" aria-hidden="true"></div>
+    <a routerLink="/" class="auth-visual__brand">Rockie</a>
+    <div class="auth-visual__copy">
+      <p class="eyebrow eyebrow--light">Almost there</p>
+      <p class="auth-visual__quote">One step away<br>from your wardrobe.</p>
+    </div>
+    <span class="auth-visual__index">Rockie / 2026</span>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-card auth-card--center" [attr.aria-live]="state === 'loading' ? 'polite' : 'assertive'">
+
+      @if (state === 'loading') {
+        <div class="auth-status" aria-hidden="true">
+          <svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 3a9 9 0 1 0 9 9"/>
+          </svg>
+        </div>
+        <h1>Verifying your email</h1>
+        <p class="auth-intro">Please wait a moment…</p>
+      }
+
+      @if (state === 'success') {
+        <div class="auth-status" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <p class="eyebrow">Email confirmed</p>
+        <h1>You're verified</h1>
+        <p class="auth-intro">{{ message }}</p>
+        <a routerLink="/login" class="btn btn--dark btn--block">Go to login</a>
+      }
+
+      @if (state === 'error') {
+        <div class="auth-status auth-status--error" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </div>
+        <p class="eyebrow">Verification failed</p>
+        <h1>Hmm, that didn't work</h1>
+        <p class="auth-intro">{{ message }}</p>
+        <a routerLink="/login" class="btn btn--dark btn--block">Back to login</a>
+        <button type="button" class="auth-alt-action" routerLink="/register">Create a new account</button>
+      }
+
+    </div>
+  </section>
+</main>

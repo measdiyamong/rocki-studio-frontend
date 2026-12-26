@@ -16,6 +16,7 @@ export interface AuthResponse {
   message: string;
   accessToken?: string;
   user?: User;
+  emailSent?: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -68,6 +69,16 @@ export class AuthService {
 
   forgotPassword(email: string): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/forgot-password`, { email })
+      .pipe(catchError(this.handleError));
+  }
+
+  verifyEmail(token: string): Observable<AuthResponse> {
+    return this.http.get<AuthResponse>(`${this.apiUrl}/verify-email`, { params: { token } })
+      .pipe(catchError(this.handleError));
+  }
+
+  resetPassword(token: string, password: string): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/reset-password`, { password }, { params: { token } })
       .pipe(catchError(this.handleError));
   }
 

@@ -20,6 +20,7 @@ export class Register {
   loading = false;
   error = '';
   step = 1;
+  emailSent = true;
  
   perks = [
     'Exclusive member-only discounts',
@@ -68,7 +69,7 @@ export class Register {
  
     this.loading = true;
     this.authService.register(this.name, this.email, this.password).subscribe({
-      next: () => { this.loading = false; this.step = 2; },
+      next: (res) => { this.loading = false; this.emailSent = res.emailSent !== false; this.step = 2; },
       error: (err) => { this.loading = false; this.error = err.message; }
     });
   }

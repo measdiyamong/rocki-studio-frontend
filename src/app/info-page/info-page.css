@@ -1,120 +1,83 @@
 :host {
   display: block;
-  min-height: 70vh;
-  color: #101011;
-  background: #f4f3ef;
+  background: #f7f6f2;
+  min-height: 60vh;
 }
 
 .info-page {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 96px clamp(22px, 6vw, 88px) 110px;
+  max-width: 880px;
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5.5rem) clamp(1.2rem, 4vw, 2.5rem) clamp(4rem, 8vw, 6rem);
 }
 
 .info-heading {
-  max-width: 780px;
-  padding-bottom: 54px;
-  border-bottom: 1px solid #c9c8c0;
+  padding-bottom: clamp(1.8rem, 4vw, 2.8rem);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.12);
 }
 
 .info-eyebrow {
-  margin: 0 0 18px;
-  color: #64645e;
-  font-size: 11px;
-  font-weight: 700;
+  color: #888888;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
 .info-heading h1 {
-  margin: 0;
-  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-  font-size: 76px;
-  font-weight: 400;
-  line-height: 0.95;
-  text-transform: uppercase;
+  margin: 0.7rem 0 0.9rem;
+  font-size: clamp(2.6rem, 5vw, 4rem);
 }
 
 .info-intro {
-  max-width: 600px;
-  margin: 24px 0 0;
-  font-size: 20px;
-  line-height: 1.45;
+  max-width: 34rem;
+  color: #555550;
+  font-size: 0.95rem;
+  line-height: 1.75;
 }
 
 .info-sections {
-  max-width: 780px;
+  display: grid;
+  gap: clamp(1.6rem, 3.5vw, 2.4rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
 }
 
 .info-section {
-  display: grid;
-  grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr);
-  gap: 28px;
-  padding: 27px 0;
-  border-bottom: 1px solid #c9c8c0;
+  max-width: 40rem;
 }
 
 .info-section h2 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
+  margin-bottom: 0.6rem;
+  font-size: 1.45rem;
 }
 
 .info-section p {
-  margin: 0;
-  color: #494943;
-  font-size: 15px;
-  line-height: 1.6;
+  color: #555550;
+  font-size: 0.9rem;
+  line-height: 1.75;
 }
 
-.info-section a,
-.info-shop-link {
-  grid-column: 2;
-  width: fit-content;
-  margin-top: -10px;
-  color: #101011;
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none;
+.info-section a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid #111111;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
-.info-section a span,
-.info-shop-link span {
-  margin-left: 10px;
-  color: #637b00;
-}
-
 .info-shop-link {
-  display: inline-block;
-  margin-top: 36px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #101011;
-}
-
-@media (max-width: 640px) {
-  .info-page {
-    padding: 66px 22px 80px;
-  }
-
-  .info-heading {
-    padding-bottom: 34px;
-  }
-
-  .info-heading h1 {
-    font-size: 56px;
-  }
-
-  .info-intro {
-    font-size: 17px;
-  }
-
-  .info-section {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .info-section a {
-    grid-column: 1;
-    margin-top: 2px;
-  }
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: clamp(2.2rem, 5vw, 3.2rem);
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #111111;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }

@@ -14,6 +14,7 @@ export class ForgotPassword {
   email = '';
   loading = false;
   error = '';
+  emailSent = true;
   step = 1; // 1 = form, 2 = email sent
  
   steps = [
@@ -38,8 +39,9 @@ export class ForgotPassword {
  
     this.loading = true;
     this.authService.forgotPassword(this.email).subscribe({
-      next: () => {
+      next: (res) => {
         this.loading = false;
+        this.emailSent = res.emailSent !== false;
         this.step = 2;
       },
       error: (err) => {

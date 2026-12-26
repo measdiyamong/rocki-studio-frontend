@@ -1,71 +1,144 @@
 <header class="site-header">
-  <div class="promo-strip">
-    <span>Free shipping on orders over $100</span>
-    <span>New season arrivals</span>
-    <span>Easy 30-day returns</span>
+  <div class="announce-bar" role="status">
+    <p>Complimentary shipping on orders over $100 &nbsp;·&nbsp; The AW26 collection has arrived</p>
   </div>
 
-  <nav class="main-nav" aria-label="Main navigation">
-    <div class="nav-left">
-      <button type="button" class="nav-menu-trigger" (click)="toggleMenu()" aria-label="Open menu" [attr.aria-expanded]="is_show">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <a class="nav-link nav-link--desktop" routerLink="/">Home</a>
-      <a class="nav-link nav-link--desktop" routerLink="/product-page">Shop</a>
-    </div>
+  <div class="shell nav-shell">
+    <nav class="nav-row" aria-label="Main navigation">
+      <div class="nav-left">
+        <button type="button" class="nav-burger" (click)="toggleMenu()" aria-label="Open menu" [attr.aria-expanded]="is_show">
+          <span></span><span></span><span></span>
+        </button>
 
-    <a class="brand-mark" routerLink="/" aria-label="Rockie home">ROCKIE</a>
+        <a routerLink="/product-page" [queryParams]="{ sort: 'newest' }" class="nav-link">New In</a>
+        <a routerLink="/product-page" [queryParams]="{ gender: 'men' }" class="nav-link">Men</a>
+        <a routerLink="/product-page" [queryParams]="{ gender: 'women' }" class="nav-link">Women</a>
 
-    <div class="nav-right">
-      <a class="nav-icon" routerLink="/product-page" aria-label="Search products">
-        <img src="/search-interface-symbol.png" alt="Search" />
-      </a>
-      <a class="nav-icon" routerLink="/login" aria-label="Account">
-        <img src="/user.png" alt="User" />
-      </a>
-      <div class="cart-link-wrap">
-        <a class="nav-icon" routerLink="/checkout" aria-label="Open checkout">
-          <img src="/shopping-cart.png" alt="Cart" />
-        </a>
-        <span class="cart-badge">{{ cartService.getCartItem().length }}</span>
+        <div class="nav-drop">
+          <button type="button" class="nav-link nav-drop__trigger" aria-haspopup="true">
+            Collections
+          </button>
+          <div class="nav-drop__panel">
+            @for (item of categoryMenu; track item.label) {
+              <a [routerLink]="item.route" [queryParams]="item.queryParams">{{ item.label }}</a>
+            }
+          </div>
+        </div>
+
+        <a routerLink="/about" class="nav-link">About</a>
       </div>
-      <a class="nav-icon" routerLink="/wishlist" aria-label="Wishlist">
-        <img src="/heart.png" alt="Wishlist" />
-      </a>
+
+      <a routerLink="/" class="brand-mark" aria-label="ROCKIE home">ROCKIE</a>
+
+      <div class="nav-right">
+        <button type="button" class="nav-icon" (click)="toggleSearch()" aria-label="Search products" [attr.aria-expanded]="searchOpen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-4.2-4.2"/>
+          </svg>
+        </button>
+
+        @if (authService.currentUser; as user) {
+          <span class="nav-user" [title]="'Signed in as ' + user.email">Hi, {{ user.name }}</span>
+          <button type="button" class="nav-link nav-signout" (click)="logout()">Sign out</button>
+        } @else {
+          <a routerLink="/login" class="nav-icon" aria-label="Account">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.6"/>
+              <path d="M5 20a7 7 0 0 1 14 0"/>
+            </svg>
+          </a>
+        }
+
+        <a routerLink="/wishlist" class="nav-icon" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M12 20.3 4.9 13a4.7 4.7 0 0 1 0-6.6 4.5 4.5 0 0 1 6.5 0l.6.6.6-.6a4.5 4.5 0 0 1 6.5 0 4.7 4.7 0 0 1 0 6.6Z"/>
+          </svg>
+        </a>
+
+        <button type="button" class="nav-bag" (click)="cartService.openDrawer()" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M6 8h12l-1 12H7L6 8Z"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+          @if ((cartService.items$ | async)?.length; as count) {
+            <span class="bag-badge">{{ count }}</span>
+          }
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  @if (searchOpen) {
+    <div class="search-panel" role="search" aria-label="Product search">
+      <div class="shell search-panel__inner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m20 20-4.2-4.2"/>
+        </svg>
+        <input
+          type="search"
+          name="searchTerm"
+          [(ngModel)]="searchTerm"
+          (keyup.enter)="onSearchSubmit()"
+          (keydown.escape)="closeSearch()"
+          placeholder="Search for hoodies, denim, accessories…"
+          aria-label="Search products"
+          autofocus
+        >
+        <button type="button" class="search-close" (click)="closeSearch()" aria-label="Close search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
     </div>
-  </nav>
+  }
 </header>
 
 <div class="nav-backdrop" [class.is-visible]="is_show" (click)="closeMenu()" aria-hidden="true"></div>
 
-<aside class="mega-menu" [class.is-open]="is_show" aria-label="Category menu">
-  <div class="mega-menu__header">
+<aside class="mobile-menu" [class.is-open]="is_show" aria-label="Menu">
+  <div class="mobile-menu__header">
     <p>Menu</p>
-    <button type="button" class="mega-menu__close" (click)="closeMenu()" aria-label="Close menu">✕</button>
+    <button type="button" class="mobile-menu__close" (click)="closeMenu()" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </svg>
+    </button>
   </div>
 
-  <div class="mega-menu__body">
+  <div class="mobile-menu__body">
     @for (section of menuSections; track section.label) {
-      <div class="mega-menu__section">
-        <p class="mega-menu__label">{{ section.label }}</p>
+      <div class="mobile-menu__section">
+        <p class="mobile-menu__label">{{ section.label }}</p>
         <ul>
           @for (item of section.items; track item.label) {
             <li>
-              <a [routerLink]="item.route" [queryParams]="item.category ? { category: item.category } : {}" (click)="closeMenu()">
-                {{ item.label }}
-              </a>
+              <a [routerLink]="item.route" [queryParams]="item.queryParams" (click)="closeMenu()">{{ item.label }}</a>
             </li>
           }
         </ul>
       </div>
     }
+
+    <div class="mobile-menu__section">
+      <p class="mobile-menu__label">Client Service</p>
+      <ul>
+        @for (item of helpMenu; track item.label) {
+          <li><a [routerLink]="item.route" (click)="closeMenu()">{{ item.label }}</a></li>
+        }
+      </ul>
+    </div>
   </div>
 
-  <div class="mega-menu__footer">
-    <a routerLink="/about" (click)="closeMenu()">About</a>
-    <a routerLink="/contact" (click)="closeMenu()">Contact</a>
-    <a routerLink="/faq" (click)="closeMenu()">FAQ</a>
+  <div class="mobile-menu__footer">
+    @if (authService.currentUser; as user) {
+      <p class="mobile-menu__account">Signed in as {{ user.name }}</p>
+      <button type="button" (click)="logout()">Sign out</button>
+    } @else {
+      <a routerLink="/login" (click)="closeMenu()">Sign in</a>
+      <a routerLink="/register" (click)="closeMenu()">Create account</a>
+    }
   </div>
 </aside>

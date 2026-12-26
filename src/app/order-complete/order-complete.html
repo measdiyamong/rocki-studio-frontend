@@ -1,6 +1,9 @@
-
 <main class="order-complete">
-  <div class="order-mark" aria-hidden="true">✓</div>
+  <div class="order-mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M5 13l4 4L19 7"/>
+    </svg>
+  </div>
   <p class="order-eyebrow">Rockie / Order received</p>
   <h1>Thank you.</h1>
   <p class="order-message">Your order is in. We will contact you to confirm delivery details and collect payment on arrival.</p>
@@ -8,5 +11,5 @@
     <span>Order reference</span>
     <strong>{{ orderId }}</strong>
   </div>
-  <a routerLink="/product-page">Continue shopping <span aria-hidden="true">↗</span></a>
+  <a routerLink="/product-page">Continue shopping <span aria-hidden="true">→</span></a>
 </main>

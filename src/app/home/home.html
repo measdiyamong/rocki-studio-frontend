@@ -1,123 +1,64 @@
-
-<main class="home-shell">
-  <section class="hero-banner" aria-labelledby="season-title">
-    <div class="hero-copy">
-      <p class="eyebrow">Autumn / Winter 2026</p>
-      <h1 id="season-title">Quiet luxury,<br> sharp attitude.</h1>
-      <p class="hero-text">
-        Elevated essentials designed for movement, structure, and statement dressing.
-        Discover polished silhouettes, tactile layers, and city-ready staples.
-      </p>
-
-      <div class="hero-actions">
-        <a class="primary-button" routerLink="/product-page">Shop new arrivals</a>
-        <a class="secondary-button" routerLink="/product-page">Explore lookbook</a>
+<main class="home">
+  <!-- ── Hero ─────────────────────────────────────── -->
+  <section class="hero">
+    <div class="shell hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">Autumn / Winter 2026</p>
+        <h1 class="hero__title">Quiet luxury,<br>sharp attitude.</h1>
+        <p class="hero__text">
+          Elevated essentials designed for movement, structure, and statement dressing —
+          polished silhouettes, tactile layers, and city-ready staples.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--dark" routerLink="/product-page">Explore collection</a>
+          <a class="btn btn--outline" routerLink="/product-page" [queryParams]="{ sort: 'newest' }">Shop now</a>
+        </div>
       </div>
-
-    </div>
-
-    <div class="hero-visual" aria-label="Premium fashion campaign image">
-      <img
-        src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1600&q=80"
-        alt="Luxury model in a premium fashion campaign"
-        fetchpriority="high"
-      >
+      <figure class="hero__visual" aria-label="AW26 campaign image">
+        <img
+          src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=85"
+          alt="Model wearing the ROCKIE AW26 collection"
+          fetchpriority="high"
+        >
+        <figcaption class="hero__caption">Look 01 — The City Edit</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="promo-bar" aria-label="Store announcements">
-    <span>Free express shipping over $150</span>
-    <span>Fresh editor picks every Friday</span>
-    <span>Secure checkout · easy 30-day returns</span>
-  </section>
-
-  <section class="shop-by-category" aria-labelledby="category-title">
-    <div class="section-header">
+  <!-- ── New arrivals ───────────────────────────── -->
+  <section class="section shell" aria-labelledby="new-arrivals-title">
+    <div class="section-head">
       <div>
-        <p class="eyebrow eyebrow--dark">Shop by mood</p>
-        <h2 id="category-title">Curated essentials</h2>
+        <p class="eyebrow">Just landed</p>
+        <h2 id="new-arrivals-title">New arrivals</h2>
       </div>
-      <a routerLink="/product-page">View all categories</a>
-    </div>
-
-    <div class="category-grid">
-      <a class="category-card category-card--one" routerLink="/product-page" [queryParams]="{ category: 'Outerwear' }">
-        <div class="category-card__text">
-          <span>01</span>
-          <h3>Outerwear</h3>
-        </div>
-      </a>
-
-      <a class="category-card category-card--two" routerLink="/product-page" [queryParams]="{ category: 'Denim' }">
-        <div class="category-card__text">
-          <span>02</span>
-          <h3>Denim</h3>
-        </div>
-      </a>
-
-      <a class="category-card category-card--three" routerLink="/product-page" [queryParams]="{ category: 'Accessories' }">
-        <div class="category-card__text">
-          <span>03</span>
-          <h3>Accessories</h3>
-        </div>
-      </a>
-
-      <a class="category-card category-card--four" routerLink="/product-page" [queryParams]="{ category: 'Essentials' }">
-        <div class="category-card__text">
-          <span>04</span>
-          <h3>Essentials</h3>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <section class="editorial-story" aria-label="Luxury brand editorial feature">
-    <div class="story-image">
-      <img
-        src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1400&q=80"
-        alt="Fashion editorial portrait"
-      >
-    </div>
-
-    <div class="story-copy">
-      <p class="eyebrow eyebrow--dark">Editorial note</p>
-      <h2>Designed for the city, built for confidence.</h2>
-      <p>
-        Refined silhouettes, soft tailoring, and elevated essentials come together in a collection
-        that feels polished, experimental, and effortless from morning to midnight.
-      </p>
-      <a class="primary-button primary-button--dark" routerLink="/product-page">Discover the edit</a>
-    </div>
-  </section>
-
-  <section class="featured" aria-labelledby="featured-title">
-    <div class="featured-heading">
-      <div>
-        <p class="eyebrow eyebrow--dark">Selected for you</p>
-        <h2 id="featured-title">New arrivals</h2>
-      </div>
-      <a class="featured-link" routerLink="/product-page">View all pieces <span aria-hidden="true">↗</span></a>
+      <a class="text-link" routerLink="/product-page" [queryParams]="{ sort: 'newest' }">View all</a>
     </div>
 
     @let loading = (productService.loading$ | async);
     @if (loading) {
-      <p class="catalog-status" role="status">Loading the latest pieces...</p>
+      <div class="featured-grid">
+        @for (n of [1, 2, 3, 4]; track n) {
+          <div class="card-skeleton">
+            <div class="skeleton card-skeleton__media"></div>
+            <div class="skeleton card-skeleton__line"></div>
+            <div class="skeleton card-skeleton__line card-skeleton__line--short"></div>
+          </div>
+        }
+      </div>
     } @else {
       @let loadError = (productService.error$ | async);
       @if (loadError) {
         <div class="catalog-status" role="alert">
           <p>{{ loadError }}</p>
-          <button type="button" (click)="productService.refreshProducts()">Try again</button>
+          <button type="button" class="btn btn--outline" (click)="productService.refreshProducts()">Try again</button>
         </div>
       } @else {
-        @let products = (productService.featuredProducts$ | async);
+        @let products = (productService.newArrivals$ | async);
         @if (products?.length) {
           <div class="featured-grid">
-            @for(item of products; track item._id) {
-              <app-content
-                [product]="item"
-                (OnAddToCart)="addToCart($event)">
-              </app-content>
+            @for (product of products; track product._id) {
+              <app-content [product]="product" (OnAddToCart)="addToCart($event)"></app-content>
             }
           </div>
         } @else {
@@ -127,10 +68,120 @@
     }
   </section>
 
+  <!-- ── Featured collections ────────────────────── -->
+  <section class="section shell" aria-labelledby="collections-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Shop by mood</p>
+        <h2 id="collections-title">Featured collections</h2>
+      </div>
+      <a class="text-link" routerLink="/product-page">Browse everything</a>
+    </div>
+
+    <div class="collections-grid">
+      <a class="collection-card" routerLink="/product-page" [queryParams]="{ gender: 'men' }">
+        <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=900&q=85" alt="Men collection" loading="lazy">
+        <div class="collection-card__label"><span>01</span><h3>Men</h3></div>
+      </a>
+      <a class="collection-card" routerLink="/product-page" [queryParams]="{ gender: 'women' }">
+        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a88ae32?auto=format&fit=crop&w=900&q=85" alt="Women collection" loading="lazy">
+        <div class="collection-card__label"><span>02</span><h3>Women</h3></div>
+      </a>
+      <a class="collection-card" routerLink="/product-page" [queryParams]="{ gender: 'unisex' }">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Essentials collection" loading="lazy">
+        <div class="collection-card__label"><span>03</span><h3>Essentials</h3></div>
+      </a>
+      <a class="collection-card" routerLink="/product-page" [queryParams]="{ sort: 'newest' }">
+        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=900&q=85" alt="New season collection" loading="lazy">
+        <div class="collection-card__label"><span>04</span><h3>New Season</h3></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── Editorial campaign ──────────────────────── -->
+  <section class="campaign" aria-label="AW26 campaign story">
+    <figure class="campaign__media">
+      <img
+        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85"
+        alt="ROCKIE AW26 editorial campaign"
+        loading="lazy"
+      >
+    </figure>
+    <div class="campaign__overlay">
+      <div class="shell">
+        <p class="eyebrow eyebrow--light">The AW26 Editorial</p>
+        <h2 class="campaign__title">Tailored for the<br>everyday ceremony.</h2>
+        <p class="campaign__text">
+          Photographed on city mornings and late dinners — a wardrobe that moves
+          between structure and ease without saying a word.
+        </p>
+        <a class="btn btn--ghost" routerLink="/product-page">Discover the edit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Best sellers ────────────────────────────── -->
+  <section class="section shell" aria-labelledby="best-sellers-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Most loved</p>
+        <h2 id="best-sellers-title">Best sellers</h2>
+      </div>
+      <a class="text-link" routerLink="/product-page">View all</a>
+    </div>
+
+    @let bestLoading = (productService.loading$ | async);
+    @if (bestLoading) {
+      <div class="featured-grid">
+        @for (n of [1, 2, 3, 4]; track n) {
+          <div class="card-skeleton">
+            <div class="skeleton card-skeleton__media"></div>
+            <div class="skeleton card-skeleton__line"></div>
+            <div class="skeleton card-skeleton__line card-skeleton__line--short"></div>
+          </div>
+        }
+      </div>
+    } @else {
+      @let best = (productService.bestSellers$ | async);
+      @if (best?.length) {
+        <div class="featured-grid">
+          @for (product of best; track product._id) {
+            <app-content [product]="product" (OnAddToCart)="addToCart($event)"></app-content>
+          }
+        </div>
+      } @else {
+        <p class="catalog-status">No pieces are listed yet. Check back soon.</p>
+      }
+    }
+  </section>
+
+  <!-- ── Brand story ─────────────────────────────── -->
+  <section class="section shell story" aria-labelledby="story-title">
+    <figure class="story__media" aria-label="Atelier photograph">
+      <img
+        src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1100&q=85"
+        alt="Detail of tailored fabric in the ROCKIE atelier"
+        loading="lazy"
+      >
+    </figure>
+    <div class="story__copy">
+      <p class="eyebrow">Our philosophy</p>
+      <h2 id="story-title">Considered clothing,<br>made to keep.</h2>
+      <p class="story__text">
+        ROCKIE began with a simple refusal: no more throwaway fashion. Every piece is
+        developed slowly — natural fibres, honest construction, silhouettes that outlive
+        the season they arrived in. We make fewer, better things, and we stand behind them.
+      </p>
+      <a class="text-link" routerLink="/about">Read our story</a>
+    </div>
+  </section>
+
+  <!-- ── Service strip ───────────────────────────── -->
   <section class="service-strip" aria-label="Shopping benefits">
-    <p><span>01</span> Complimentary shipping over $150</p>
-    <p><span>02</span> Easy 30-day returns</p>
-    <p><span>03</span> Secure checkout, always</p>
+    <div class="shell service-strip__inner">
+      <p><span>01</span> Complimentary shipping over $100</p>
+      <p><span>02</span> Easy 30-day returns</p>
+      <p><span>03</span> Secure checkout, always</p>
+    </div>
   </section>
 </main>
-

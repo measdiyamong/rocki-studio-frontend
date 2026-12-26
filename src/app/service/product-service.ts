@@ -11,6 +11,14 @@ export interface Product {
   category?: string;
   image?: string;
   hoverImage?: string;
+  sizes?: string[];
+  colors?: string[];
+  gender?: string;
+  popularity?: number;
+  material?: string;
+  care?: string;
+  createdAt?: string;
+  updatedAt?: string;
   quantity?: number;
   is_select?: boolean;
 }
@@ -26,8 +34,32 @@ export class ProductService {
   readonly products$ = this.productsSubject.asObservable();
   readonly loading$ = this.loadingSubject.asObservable();
   readonly error$ = this.errorSubject.asObservable();
+
   readonly featuredProducts$ = this.products$.pipe(
     map((products) => products.slice(0, 4))
+  );
+
+  /** Newest additions first (falls back to the most recently created product id). */
+  readonly newArrivals$ = this.products$.pipe(
+    map((products) =>
+      [...products]
+        .sort((a, b) => {
+          const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+          const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+          if (timeB !== timeA) return timeB - timeA;
+          return Number(b.id ?? b._id) - Number(a.id ?? a._id);
+        })
+        .slice(0, 4)
+    )
+  );
+
+  /** Most popular pieces first. */
+  readonly bestSellers$ = this.products$.pipe(
+    map((products) =>
+      [...products]
+        .sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0) || Number(a.id ?? a._id) - Number(b.id ?? b._id))
+        .slice(0, 4)
+    )
   );
 
   constructor(private http: HttpClient) {

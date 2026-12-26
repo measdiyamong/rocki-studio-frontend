@@ -1,7 +1,33 @@
 :host {
   display: block;
   min-height: 65vh;
-  background: #f4f3ef;
+  background: #f7f6f2;
+}
+
+.wishlist-page {
+  padding-block: clamp(2.4rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+}
+
+.wishlist-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.4rem;
+  margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem);
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+}
+
+.wishlist-head h1 {
+  margin-top: 0.6rem;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+}
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.9rem);
 }
 
 .wishlist-empty {
@@ -9,34 +35,37 @@
   min-height: 340px;
   justify-items: center;
   align-content: center;
+  gap: 0.7rem;
   padding: 30px 20px;
+  border: 1px solid rgba(17, 17, 17, 0.12);
   text-align: center;
 }
 
-.wishlist-empty-mark {
-  margin: 0 0 10px;
-  color: #9e3442;
-  font-size: 42px;
+.wishlist-empty svg {
+  width: 3.2rem;
+  height: 3.2rem;
+  color: #c9c1b2;
+  margin-bottom: 0.6rem;
 }
 
 .wishlist-empty h2 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 1.6rem;
 }
 
-.wishlist-empty > p:not(.wishlist-empty-mark) {
-  margin: 8px 0 20px;
-  color: #64645e;
-  font-size: 14px;
+.wishlist-empty p {
+  color: #888888;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
 }
 
-.wishlist-empty a {
-  padding-bottom: 7px;
-  border-bottom: 1px solid #101011;
-  color: #101011;
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none;
-  text-transform: uppercase;
+@media (max-width: 1024px) {
+  .wishlist-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

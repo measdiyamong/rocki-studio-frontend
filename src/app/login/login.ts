@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../service/auth-service';
 
 @Component({
@@ -19,8 +19,13 @@ export class LoginComponent {
   error = '';
   success = '';
 
-  constructor(private authService: AuthService, private router: Router) {
-    if (this.authService.isLoggedIn) this.router.navigate(['/']);
+  constructor(private authService: AuthService, private router: Router, private route: ActivatedRoute) {
+    if (this.authService.isLoggedIn) this.router.navigate([this.returnUrl]);
+  }
+
+  get returnUrl(): string {
+    const url = this.route.snapshot.queryParamMap.get('returnUrl');
+    return url && url.startsWith('/') && !url.startsWith('//') ? url : '/';
   }
 
   onSubmit(): void {
@@ -33,7 +38,7 @@ export class LoginComponent {
     this.authService.login(this.email, this.password).subscribe({
       next: (res) => {
         this.loading = false;
-        this.router.navigate(['/']);
+        this.router.navigateByUrl(this.returnUrl);
       },
       error: (err) => {
         this.loading = false;

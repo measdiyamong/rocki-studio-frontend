@@ -1,16 +1,14 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Footer } from './footer/footer';
-import { CartService } from './service/cart-service';
 import { Nav } from './nav/nav';
+import { CartDrawer } from './cart-drawer/cart-drawer';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, Footer, Nav],
+  imports: [RouterOutlet, Footer, Nav, CartDrawer],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  constructor(public cartService: CartService) {}
-}
+export class App {}
