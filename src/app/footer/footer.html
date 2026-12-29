@@ -2,9 +2,7 @@
   <div class="shell footer-inner">
     <div class="footer-brand">
       <h2 class="footer-logo">ROCKIE</h2>
-      <p class="footer-tagline">
-        Contemporary essentials crafted with quiet structure, natural neutrals, and timeless silhouettes.
-      </p>
+      <p class="footer-tagline">A modern wardrobe of practical forms, built around proportion, texture and ease.</p>
       <div class="footer-socials" aria-label="Social media">
         <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer">Pinterest</a>
@@ -23,7 +21,7 @@
     </div>
 
     <div class="footer-col">
-      <h3>Client Service</h3>
+      <h3>Information</h3>
       <ul>
         <li><a routerLink="/contact">Contact Us</a></li>
         <li><a routerLink="/returns">Shipping & Returns</a></li>
@@ -34,7 +32,7 @@
 
     <div class="footer-col footer-newsletter">
       <h3>Newsletter</h3>
-      <p>Receive early access to seasonal collections, private edits, and editorial stories.</p>
+      <p>Sign up for collection releases, studio notes and occasional updates.</p>
 
       @if (subscribed) {
         <p class="newsletter-confirm" role="status">Thank you for subscribing to ROCKIE.</p>
@@ -46,16 +44,16 @@
             type="email"
             name="email"
             required
-            placeholder="Enter your email"
+            placeholder="Email address"
             [(ngModel)]="email" />
-          <button type="submit">Join</button>
+          <button type="submit">Subscribe</button>
         </form>
       }
     </div>
   </div>
 
   <div class="shell footer-bottom">
-    <p>&copy; 2026 ROCKIE. All rights reserved.</p>
+    <p>&copy; 2026 ROCKIE</p>
     <div class="payment-methods" aria-label="Accepted payment methods">
       <span>Visa</span>
       <span>Mastercard</span>

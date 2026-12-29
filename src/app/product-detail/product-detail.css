@@ -1,6 +1,6 @@
 :host {
   display: block;
-  background: #f7f6f2;
+  background: var(--snow);
 }
 
 .detail-page {
@@ -83,13 +83,14 @@
 .detail-gallery__main {
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  background: #e9e4da;
+  background: #e7e5dd;
 }
 
 .detail-gallery__main img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: saturate(0.72) contrast(0.98);
 }
 
 .detail-gallery__thumbs {
@@ -102,7 +103,7 @@
   overflow: hidden;
   aspect-ratio: 3 / 4;
   border: 1px solid transparent;
-  background: #e9e4da;
+  background: #e7e5dd;
   opacity: 0.65;
   transition: opacity 0.2s ease, border-color 0.2s ease;
 }
@@ -131,7 +132,9 @@
 
 .detail-title {
   margin-top: 0.55rem;
-  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
 }
 
 .detail-pricing {
@@ -142,8 +145,8 @@
 }
 
 .detail-price {
-  font-size: 1.15rem;
-  font-weight: 500;
+  font-size: 0.92rem;
+  font-weight: 400;
 }
 
 .detail-price-local {
@@ -153,8 +156,8 @@
 
 .detail-summary {
   max-width: 32rem;
-  color: #555550;
-  font-size: 0.92rem;
+  color: #66665f;
+  font-size: 0.8rem;
   line-height: 1.75;
 }
 
@@ -169,9 +172,9 @@
   align-items: baseline;
   justify-content: space-between;
   font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: #888888;
 }
 
@@ -189,7 +192,7 @@
   width: 1.5rem;
   height: 1.5rem;
   border: 1px solid rgba(17, 17, 17, 0.18);
-  border-radius: 999px;
+  border-radius: 0;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -204,9 +207,9 @@
 .detail-sizeguide {
   border-bottom: 1px solid rgba(17, 17, 17, 0.4);
   font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: #111111;
   transition: border-color 0.2s ease, opacity 0.2s ease;
 }
@@ -223,13 +226,13 @@
 }
 
 .detail-size {
-  min-width: 2.9rem;
-  min-height: 2.5rem;
-  padding-inline: 0.7rem;
-  border: 1px solid rgba(17, 17, 17, 0.22);
-  font-size: 0.74rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  min-width: 2.7rem;
+  min-height: 2.3rem;
+  padding-inline: 0.65rem;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -263,14 +266,14 @@
 }
 
 .detail-quantity button {
-  width: 2.5rem;
-  height: 3.05rem;
-  font-size: 1rem;
+  width: 2.4rem;
+  height: 2.9rem;
+  font-size: 0.95rem;
   transition: background-color 0.2s ease;
 }
 
 .detail-quantity button:hover:not(:disabled) {
-  background: #ffffff;
+  background: #e7e5dd;
 }
 
 .detail-quantity button:disabled {
@@ -294,13 +297,13 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 2.9rem;
-  border: 1px solid rgba(17, 17, 17, 0.22);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  min-height: 2.75rem;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
 }
 
 .detail-wishlist svg {
@@ -318,12 +321,17 @@
 
 .detail-usp {
   display: grid;
-  gap: 0.4rem;
-  padding: 1rem 1.2rem;
-  border: 1px solid rgba(17, 17, 17, 0.1);
-  background: #ffffff;
+}
+
+.detail-usp li {
+  padding-block: 0.6rem;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
   color: #555550;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
+}
+
+.detail-usp li:first-child {
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
 }
 
 /* ── Accordions ───────────────────────────────────── */
@@ -342,9 +350,9 @@
   width: 100%;
   padding-block: 1rem;
   font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: #111111;
   transition: color 0.2s ease;
 }
@@ -382,7 +390,7 @@
 .related-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1rem, 2.2vw, 1.9rem);
+  gap: clamp(2rem, 3vw, 3.5rem) clamp(0.65rem, 1vw, 1rem);
 }
 
 /* ── Modal ────────────────────────────────────────── */
@@ -403,7 +411,7 @@
   max-height: 86dvh;
   overflow-y: auto;
   transform: translate(-50%, -50%);
-  background: #ffffff;
+  background: var(--snow);
   padding: 1.6rem 1.8rem 1.9rem;
   animation: pop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -418,9 +426,9 @@
 .modal__head h2 {
   font-family: var(--font-sans);
   font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
 
 .modal__close {
@@ -457,9 +465,9 @@
 
 .size-table th {
   font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: #888888;
 }
 

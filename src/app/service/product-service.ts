@@ -2,6 +2,15 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, catchError, finalize, map, Observable, of } from 'rxjs';
 
+export interface ProductImage {
+  id: string;
+  productId: string;
+  imageUrl: string;
+  isPrimary: boolean;
+  displayOrder: number;
+  createdAt?: string;
+}
+
 export interface Product {
   _id: string;
   id?: string;
@@ -17,6 +26,7 @@ export interface Product {
   popularity?: number;
   material?: string;
   care?: string;
+  images?: ProductImage[];
   createdAt?: string;
   updatedAt?: string;
   quantity?: number;

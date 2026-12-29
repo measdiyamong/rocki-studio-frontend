@@ -1,27 +1,23 @@
 <main class="home">
   <!-- ── Hero ─────────────────────────────────────── -->
-  <section class="hero">
-    <div class="shell hero__inner">
-      <div class="hero__copy">
+  <section class="hero" aria-label="Autumn Winter collection">
+    <img
+      class="hero__image"
+      src="/images/lookbook/hero-tailoring.jpg"
+      alt="Model wearing tailored neutral clothing in a studio setting"
+      fetchpriority="high"
+    >
+    <div class="hero__overlay">
+      <div class="shell hero__content">
         <p class="eyebrow">Autumn / Winter 2026</p>
-        <h1 class="hero__title">Quiet luxury,<br>sharp attitude.</h1>
+        <h1 class="hero__title">A study in<br>proportion.</h1>
         <p class="hero__text">
-          Elevated essentials designed for movement, structure, and statement dressing —
-          polished silhouettes, tactile layers, and city-ready staples.
+          Relaxed tailoring, considered layers and pieces designed for the rhythm of everyday life.
         </p>
         <div class="hero__actions">
-          <a class="btn btn--dark" routerLink="/product-page">Explore collection</a>
-          <a class="btn btn--outline" routerLink="/product-page" [queryParams]="{ sort: 'newest' }">Shop now</a>
+          <a class="btn btn--dark" routerLink="/product-page">View collection</a>
         </div>
       </div>
-      <figure class="hero__visual" aria-label="AW26 campaign image">
-        <img
-          src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1400&q=85"
-          alt="Model wearing the ROCKIE AW26 collection"
-          fetchpriority="high"
-        >
-        <figcaption class="hero__caption">Look 01 — The City Edit</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -29,7 +25,7 @@
   <section class="section shell" aria-labelledby="new-arrivals-title">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Just landed</p>
+        <p class="eyebrow">The latest</p>
         <h2 id="new-arrivals-title">New arrivals</h2>
       </div>
       <a class="text-link" routerLink="/product-page" [queryParams]="{ sort: 'newest' }">View all</a>
@@ -51,7 +47,7 @@
       @if (loadError) {
         <div class="catalog-status" role="alert">
           <p>{{ loadError }}</p>
-          <button type="button" class="btn btn--outline" (click)="productService.refreshProducts()">Try again</button>
+          <button type="button" class="text-link" (click)="productService.refreshProducts()">Try again</button>
         </div>
       } @else {
         @let products = (productService.newArrivals$ | async);
@@ -72,51 +68,49 @@
   <section class="section shell" aria-labelledby="collections-title">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Shop by mood</p>
-        <h2 id="collections-title">Featured collections</h2>
+        <p class="eyebrow">Shop the collection</p>
+        <h2 id="collections-title">Categories</h2>
       </div>
       <a class="text-link" routerLink="/product-page">Browse everything</a>
     </div>
 
     <div class="collections-grid">
       <a class="collection-card" routerLink="/product-page" [queryParams]="{ gender: 'men' }">
-        <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=900&q=85" alt="Men collection" loading="lazy">
-        <div class="collection-card__label"><span>01</span><h3>Men</h3></div>
+        <img src="/images/lookbook/collection-menswear.jpg" alt="Menswear collection" loading="lazy">
+        <div class="collection-card__label"><h3>Menswear</h3><span>Explore</span></div>
       </a>
       <a class="collection-card" routerLink="/product-page" [queryParams]="{ gender: 'women' }">
-        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a88ae32?auto=format&fit=crop&w=900&q=85" alt="Women collection" loading="lazy">
-        <div class="collection-card__label"><span>02</span><h3>Women</h3></div>
+        <img src="/images/lookbook/collection-womenswear.jpg" alt="Womenswear collection" loading="lazy">
+        <div class="collection-card__label"><h3>Womenswear</h3><span>Explore</span></div>
       </a>
       <a class="collection-card" routerLink="/product-page" [queryParams]="{ gender: 'unisex' }">
-        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85" alt="Essentials collection" loading="lazy">
-        <div class="collection-card__label"><span>03</span><h3>Essentials</h3></div>
+        <img src="/images/lookbook/collection-essentials.jpg" alt="Minimal fashion essentials" loading="lazy">
+        <div class="collection-card__label"><h3>Essentials</h3><span>Explore</span></div>
       </a>
       <a class="collection-card" routerLink="/product-page" [queryParams]="{ sort: 'newest' }">
-        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=900&q=85" alt="New season collection" loading="lazy">
-        <div class="collection-card__label"><span>04</span><h3>New Season</h3></div>
+        <img src="/images/lookbook/collection-new-season.jpg" alt="New season fashion collection" loading="lazy">
+        <div class="collection-card__label"><h3>New season</h3><span>Explore</span></div>
       </a>
     </div>
   </section>
 
   <!-- ── Editorial campaign ──────────────────────── -->
-  <section class="campaign" aria-label="AW26 campaign story">
-    <figure class="campaign__media">
+  <section class="section shell editorial" aria-labelledby="editorial-title">
+    <figure class="editorial__media" aria-label="AW26 editorial photography">
       <img
-        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85"
-        alt="ROCKIE AW26 editorial campaign"
+        src="/images/lookbook/editorial-studio.jpg"
+        alt="Minimal fashion editorial photographed in a studio"
         loading="lazy"
       >
     </figure>
-    <div class="campaign__overlay">
-      <div class="shell">
-        <p class="eyebrow eyebrow--light">The AW26 Editorial</p>
-        <h2 class="campaign__title">Tailored for the<br>everyday ceremony.</h2>
-        <p class="campaign__text">
-          Photographed on city mornings and late dinners — a wardrobe that moves
-          between structure and ease without saying a word.
-        </p>
-        <a class="btn btn--ghost" routerLink="/product-page">Discover the edit</a>
-      </div>
+    <div class="editorial__copy">
+      <p class="eyebrow">Collection notes</p>
+      <h2 id="editorial-title">Clothes for<br>daily use.</h2>
+      <p class="editorial__text">
+        A modular wardrobe built around texture, volume and utility. Soft layers
+        meet compact tailoring in a considered edit for the season ahead.
+      </p>
+      <a class="text-link" routerLink="/product-page">Discover the edit</a>
     </div>
   </section>
 
@@ -124,8 +118,8 @@
   <section class="section shell" aria-labelledby="best-sellers-title">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Most loved</p>
-        <h2 id="best-sellers-title">Best sellers</h2>
+        <p class="eyebrow">Permanent collection</p>
+        <h2 id="best-sellers-title">Most worn</h2>
       </div>
       <a class="text-link" routerLink="/product-page">View all</a>
     </div>
@@ -156,21 +150,20 @@
   </section>
 
   <!-- ── Brand story ─────────────────────────────── -->
-  <section class="section shell story" aria-labelledby="story-title">
-    <figure class="story__media" aria-label="Atelier photograph">
+  <section class="section shell editorial editorial--reverse" aria-labelledby="story-title">
+    <figure class="editorial__media" aria-label="Atelier photograph">
       <img
-        src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1100&q=85"
-        alt="Detail of tailored fabric in the ROCKIE atelier"
+        src="/images/lookbook/editorial-portrait.jpg"
+        alt="Minimalist fashion portrait in neutral tones"
         loading="lazy"
       >
     </figure>
-    <div class="story__copy">
-      <p class="eyebrow">Our philosophy</p>
-      <h2 id="story-title">Considered clothing,<br>made to keep.</h2>
-      <p class="story__text">
-        ROCKIE began with a simple refusal: no more throwaway fashion. Every piece is
-        developed slowly — natural fibres, honest construction, silhouettes that outlive
-        the season they arrived in. We make fewer, better things, and we stand behind them.
+    <div class="editorial__copy">
+      <p class="eyebrow">About ROCKIE</p>
+      <h2 id="story-title">Designed around<br>real life.</h2>
+      <p class="editorial__text">
+        We approach each piece through scale, tactility and function. The result
+        is an evolving wardrobe of practical forms made to be revisited often.
       </p>
       <a class="text-link" routerLink="/about">Read our story</a>
     </div>
@@ -179,9 +172,11 @@
   <!-- ── Service strip ───────────────────────────── -->
   <section class="service-strip" aria-label="Shopping benefits">
     <div class="shell service-strip__inner">
-      <p><span>01</span> Complimentary shipping over $100</p>
-      <p><span>02</span> Easy 30-day returns</p>
-      <p><span>03</span> Secure checkout, always</p>
+      <p>Complimentary delivery over $100</p>
+      <span aria-hidden="true">·</span>
+      <p>Easy returns</p>
+      <span aria-hidden="true">·</span>
+      <p>Secure checkout</p>
     </div>
   </section>
 </main>

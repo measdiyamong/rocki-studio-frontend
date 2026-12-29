@@ -28,6 +28,8 @@ export class ProductPage {
   priceFilter: PriceFilter['key'] = 'all';
   sortKey: 'featured' | 'newest' | 'price-asc' | 'price-desc' | 'popular' = 'featured';
   filtersOpen = false;
+  /** "Shop for" (gender) filter is collapsed by default; toggle via the eye icon. */
+  genderFilterOpen = false;
 
   readonly genders = [
     { key: 'all', label: 'Everyone' },
@@ -61,6 +63,9 @@ export class ProductPage {
       this.selectedCategory = params.get('category') ?? 'all';
       this.searchTerm = params.get('search') ?? '';
       this.selectedGender = params.get('gender') ?? 'all';
+      if (this.selectedGender !== 'all') {
+        this.genderFilterOpen = true;
+      }
       const sort = params.get('sort');
       if (sort === 'newest' || sort === 'price-asc' || sort === 'price-desc' || sort === 'popular' || sort === 'featured') {
         this.sortKey = sort;

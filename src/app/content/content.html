@@ -2,14 +2,14 @@
   <article class="product-card">
     <div class="product-media-wrap" [routerLink]="['/ProductDetail']" [queryParams]="{ product_id: product._id }">
       <img
-        [src]="product.image || '/Banner.png'"
+        [src]="primaryImageUrl"
         [alt]="product.title"
         class="product-media product-media--primary"
         loading="lazy"
       />
-      @if (product.hoverImage) {
+      @if (hoverImageUrl) {
         <img
-          [src]="product.hoverImage"
+          [src]="hoverImageUrl"
           [alt]="product.title + ' — alternate view'"
           class="product-media product-media--alternate"
           loading="lazy"
@@ -23,29 +23,26 @@
         [attr.aria-pressed]="wishlistService.isSaved(product)"
         [attr.aria-label]="wishlistService.isSaved(product) ? 'Remove from wishlist' : 'Save to wishlist'"
         (click)="toggleWishlist($event)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
           <path d="M12 20.3 4.9 13a4.7 4.7 0 0 1 0-6.6 4.5 4.5 0 0 1 6.5 0l.6.6.6-.6a4.5 4.5 0 0 1 6.5 0 4.7 4.7 0 0 1 0 6.6Z"/>
         </svg>
       </button>
 
-      @if (product.sizes?.length) {
-        <div class="product-quickadd" aria-label="Quick add">
-          <span class="product-quickadd__label">Select a size</span>
+      <div class="product-quickadd" aria-label="Quick add">
+        @if (product.sizes?.length) {
           <div class="product-quickadd__sizes">
-            @for (size of product.sizes; track size) {
+            @for (size of product.sizes!; track size) {
               <button type="button" (click)="quickAdd(size, $event)" [attr.aria-label]="'Quick add ' + product.title + ' size ' + size">
                 {{ size }}
               </button>
             }
           </div>
-        </div>
-      } @else {
-        <div class="product-quickadd">
+        } @else {
           <button type="button" class="product-quickadd__single" (click)="simpleAdd($event)">
             Add to bag
           </button>
-        </div>
-      }
+        }
+      </div>
     </div>
 
     <div class="product-info">
@@ -61,9 +58,6 @@
         <div class="product-colors" aria-label="Available colours">
           @for (color of product.colors!; track color) {
             <span class="color-dot" [style.background]="colorHex(color)" [title]="color"></span>
-          }
-          @if ((product.colors?.length ?? 0) > 1) {
-            <span class="color-count">{{ product.colors?.length }} colours</span>
           }
         </div>
       }

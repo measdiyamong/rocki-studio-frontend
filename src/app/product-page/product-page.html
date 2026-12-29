@@ -1,12 +1,12 @@
 <main class="listing">
   <header class="shell listing__head">
-    <p class="eyebrow">The collection</p>
-    <h1>Shop</h1>
+    <p class="eyebrow">ROCKIE collection</p>
+    <h1>All pieces</h1>
     <p class="listing__intro">
       @if (searchTerm) {
         Results for “{{ searchTerm }}”
       } @else {
-        Considered pieces for the season — natural fabrics, relaxed structure, everyday polish.
+        A rotating selection of everyday forms, developed with proportion, texture and utility in mind.
       }
     </p>
   </header>
@@ -15,21 +15,21 @@
 
   <div class="shell listing__toolbar">
     <button type="button" class="filter-toggle" (click)="filtersOpen = !filtersOpen" [attr.aria-expanded]="filtersOpen">
-      Filters
+      Filter
       @if (activeFilterCount > 0) {
         <span class="filter-count">{{ activeFilterCount }}</span>
       }
     </button>
 
     <p class="listing__count" aria-live="polite">
-      {{ sortProducts(filterProducts(products)).length }} pieces
+      {{ sortProducts(filterProducts(products)).length }} products
     </p>
 
     <label class="sort-control">
-      <span>Sort by</span>
+      <span>Sort</span>
       <select [(ngModel)]="sortKey" name="sortKey" aria-label="Sort products">
         @for (option of sortOptions; track option.key) {
-          <option [value]="option.key">{{ option.label }}</option>
+          <option [ngValue]="option.key">{{ option.label }}</option>
         }
       </select>
     </label>
@@ -55,19 +55,44 @@
       </section>
 
       <section class="filter-group">
-        <h3>Shop for</h3>
-        <ul>
-          @for (gender of genders; track gender.key) {
-            <li>
-              <a
-                [class.is-active]="selectedGender === gender.key"
-                (click)="selectedGender = gender.key"
-                [attr.aria-current]="selectedGender === gender.key">
-                {{ gender.label }}
-              </a>
-            </li>
-          }
-        </ul>
+        <div class="filter-group__head">
+          <h3>Shop for</h3>
+          <button
+            type="button"
+            class="filter-group__toggle"
+            (click)="genderFilterOpen = !genderFilterOpen"
+            [attr.aria-expanded]="genderFilterOpen"
+            [attr.aria-label]="genderFilterOpen ? 'Hide Shop for filter' : 'Show Shop for filter'"
+            [title]="genderFilterOpen ? 'Hide' : 'Show'">
+            @if (genderFilterOpen) {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3l18 18"/>
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                <path d="M9.4 5.3A10.6 10.6 0 0 1 12 5c5 0 9 4.5 10 7a13.2 13.2 0 0 1-3.1 4.1"/>
+                <path d="M6.2 6.7A13.6 13.6 0 0 0 2 12c1 2.5 5 7 10 7a10.9 10.9 0 0 0 4.1-.8"/>
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12c1-2.5 5-7 10-7s9 4.5 10 7c-1 2.5-5 7-10 7S3 14.5 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            }
+          </button>
+        </div>
+        @if (genderFilterOpen) {
+          <ul>
+            @for (gender of genders; track gender.key) {
+              <li>
+                <a
+                  [class.is-active]="selectedGender === gender.key"
+                  (click)="selectedGender = gender.key"
+                  [attr.aria-current]="selectedGender === gender.key">
+                  {{ gender.label }}
+                </a>
+              </li>
+            }
+          </ul>
+        }
       </section>
 
       <section class="filter-group">
@@ -122,7 +147,6 @@
         <button type="button" class="filter-clear" (click)="clearFilters()">Clear all filters</button>
       }
     </aside>
-
     <!-- ── Grid ─────────────────────────────────── -->
     <div class="listing__grid-area">
       @let loading = (productService.loading$ | async);
@@ -161,95 +185,120 @@
         }
       }
     </div>
-  </div>
 
-  <!-- ── Filter drawer (mobile) ───────────────────── -->
-  @if (filtersOpen) {
-    <div class="filters-backdrop" (click)="filtersOpen = false" aria-hidden="true"></div>
-    <aside class="filters-drawer" role="dialog" aria-label="Filters" aria-modal="true">
-      <header class="filters-drawer__head">
-        <h2>Filters</h2>
-        <button type="button" (click)="filtersOpen = false" aria-label="Close filters">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <path d="M6 6l12 12M18 6 6 18"/>
-          </svg>
-        </button>
-      </header>
+    <!-- ── Filter drawer (mobile) ───────────────────── -->
+    @if (filtersOpen) {
+      <div class="filters-backdrop" (click)="filtersOpen = false" aria-hidden="true"></div>
+      <aside class="filters-drawer" role="dialog" aria-label="Filters" aria-modal="true">
+        <header class="filters-drawer__head">
+          <h2>Filters</h2>
+          <button type="button" (click)="filtersOpen = false" aria-label="Close filters">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18"/>
+            </svg>
+          </button>
+        </header>
 
-      <div class="filters-drawer__body">
-        <section class="filter-group">
-          <h3>Category</h3>
-          <ul>
-            @for (category of categories(products); track category.key) {
-              <li>
-                <a [class.is-active]="selectedCategory === category.key" (click)="selectedCategory = category.key; filtersOpen = false">
-                  {{ category.label }}
-                </a>
-              </li>
-            }
-          </ul>
-        </section>
+        <div class="filters-drawer__body">
+          <section class="filter-group">
+            <h3>Category</h3>
+            <ul>
+              @for (category of categories(products); track category.key) {
+                <li>
+                  <a [class.is-active]="selectedCategory === category.key" (click)="selectedCategory = category.key; filtersOpen = false">
+                    {{ category.label }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </section>
 
-        <section class="filter-group">
-          <h3>Shop for</h3>
-          <ul>
-            @for (gender of genders; track gender.key) {
-              <li>
-                <a [class.is-active]="selectedGender === gender.key" (click)="selectedGender = gender.key; filtersOpen = false">
-                  {{ gender.label }}
-                </a>
-              </li>
-            }
-          </ul>
-        </section>
-
-        <section class="filter-group">
-          <h3>Size</h3>
-          <div class="chip-row">
-            @for (size of availableSizes(products); track size) {
-              <button type="button" class="chip" [class.is-active]="selectedSizes.has(size)" (click)="toggleSize(size)">
-                {{ size }}
-              </button>
-            }
-          </div>
-        </section>
-
-        <section class="filter-group">
-          <h3>Colour</h3>
-          <div class="swatch-row">
-            @for (color of availableColors(products); track color) {
+          <section class="filter-group">
+            <div class="filter-group__head">
+              <h3>Shop for</h3>
               <button
                 type="button"
-                class="swatch"
-                [class.is-active]="selectedColors.has(color)"
-                [style.background]="colorHex(color)"
-                [title]="color"
-                (click)="toggleColor(color)">
+                class="filter-group__toggle"
+                (click)="genderFilterOpen = !genderFilterOpen"
+                [attr.aria-expanded]="genderFilterOpen"
+                [attr.aria-label]="genderFilterOpen ? 'Hide Shop for filter' : 'Show Shop for filter'">
+                @if (genderFilterOpen) {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 3l18 18"/>
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                    <path d="M9.4 5.3A10.6 10.6 0 0 1 12 5c5 0 9 4.5 10 7a13.2 13.2 0 0 1-3.1 4.1"/>
+                    <path d="M6.2 6.7A13.6 13.6 0 0 0 2 12c1 2.5 5 7 10 7a10.9 10.9 0 0 0 4.1-.8"/>
+                  </svg>
+                } @else {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12c1-2.5 5-7 10-7s9 4.5 10 7c-1 2.5-5 7-10 7S3 14.5 2 12Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                }
               </button>
+            </div>
+            @if (genderFilterOpen) {
+              <ul>
+                @for (gender of genders; track gender.key) {
+                  <li>
+                    <a [class.is-active]="selectedGender === gender.key" (click)="selectedGender = gender.key; filtersOpen = false">
+                      {{ gender.label }}
+                    </a>
+                  </li>
+                }
+              </ul>
             }
-          </div>
-        </section>
+          </section>
 
-        <section class="filter-group">
-          <h3>Price</h3>
-          <ul>
-            @for (price of priceFilters; track price.key) {
-              <li>
-                <a [class.is-active]="priceFilter === price.key" (click)="priceFilter = price.key">
-                  {{ price.label }}
-                </a>
-              </li>
-            }
-          </ul>
-        </section>
-      </div>
+          <section class="filter-group">
+            <h3>Size</h3>
+            <div class="chip-row">
+              @for (size of availableSizes(products); track size) {
+                <button type="button" class="chip" [class.is-active]="selectedSizes.has(size)" (click)="toggleSize(size)">
+                  {{ size }}
+                </button>
+              }
+            </div>
+          </section>
 
-      <footer class="filters-drawer__foot">
-        @if (activeFilterCount > 0) {
-          <button type="button" class="filter-clear" (click)="clearFilters()">Clear all</button>
-        }
-        <button type="button" class="btn btn--dark btn--block" (click)="filtersOpen = false">Show results</button>
-      </footer>
-    </aside>
-  }
+          <section class="filter-group">
+            <h3>Colour</h3>
+            <div class="swatch-row">
+              @for (color of availableColors(products); track color) {
+                <button
+                  type="button"
+                  class="swatch"
+                  [class.is-active]="selectedColors.has(color)"
+                  [style.background]="colorHex(color)"
+                  [title]="color"
+                  [attr.aria-label]="color"
+                  (click)="toggleColor(color)">
+                </button>
+              }
+            </div>
+          </section>
+
+          <section class="filter-group">
+            <h3>Price</h3>
+            <ul>
+              @for (price of priceFilters; track price.key) {
+                <li>
+                  <a [class.is-active]="priceFilter === price.key" (click)="priceFilter = price.key">
+                    {{ price.label }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </section>
+        </div>
+
+        <footer class="filters-drawer__foot">
+          @if (activeFilterCount > 0) {
+            <button type="button" class="filter-clear" (click)="clearFilters()">Clear all</button>
+          }
+          <button type="button" class="btn btn--dark btn--block" (click)="filtersOpen = false">Show results</button>
+        </footer>
+      </aside>
+    }
+  </div>
 </main>

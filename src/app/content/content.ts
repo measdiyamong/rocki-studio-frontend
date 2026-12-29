@@ -24,6 +24,23 @@ export class Content {
   @Input() product: Product | null = null;
   @Output() OnAddToCart = new EventEmitter<QuickAddPayload>();
 
+  /** Primary product image from the ordered API gallery, falling back to legacy image. */
+  get primaryImageUrl(): string {
+    if (!this.product) return '/Banner.png';
+    const images = [...(this.product.images ?? [])].sort((a, b) => a.displayOrder - b.displayOrder);
+    const primary = images.find((image) => image.isPrimary) ?? images[0];
+    return primary?.imageUrl || this.product.image || '/Banner.png';
+  }
+
+  /** Alternate card image: second gallery image or legacy hoverImage. */
+  get hoverImageUrl(): string {
+    if (!this.product) return '';
+    const images = [...(this.product.images ?? [])].sort((a, b) => a.displayOrder - b.displayOrder);
+    const primaryUrl = this.primaryImageUrl;
+    const alternate = images.find((image) => image.imageUrl !== primaryUrl)?.imageUrl;
+    return alternate || this.product.hoverImage || '';
+  }
+
   colorHex(name: string): string {
     return colorHex(name);
   }

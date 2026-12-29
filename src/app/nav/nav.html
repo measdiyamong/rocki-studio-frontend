@@ -1,6 +1,6 @@
 <header class="site-header">
   <div class="announce-bar" role="status">
-    <p>Complimentary shipping on orders over $100 &nbsp;·&nbsp; The AW26 collection has arrived</p>
+    <p>Complimentary delivery on orders over $100</p>
   </div>
 
   <div class="shell nav-shell">
@@ -10,13 +10,13 @@
           <span></span><span></span><span></span>
         </button>
 
-        <a routerLink="/product-page" [queryParams]="{ sort: 'newest' }" class="nav-link">New In</a>
-        <a routerLink="/product-page" [queryParams]="{ gender: 'men' }" class="nav-link">Men</a>
-        <a routerLink="/product-page" [queryParams]="{ gender: 'women' }" class="nav-link">Women</a>
+        <a routerLink="/product-page" [queryParams]="{ sort: 'newest' }" class="nav-link">New arrivals</a>
+        <a routerLink="/product-page" [queryParams]="{ gender: 'men' }" class="nav-link">Menswear</a>
+        <a routerLink="/product-page" [queryParams]="{ gender: 'women' }" class="nav-link">Womenswear</a>
 
         <div class="nav-drop">
           <button type="button" class="nav-link nav-drop__trigger" aria-haspopup="true">
-            Collections
+            Shop
           </button>
           <div class="nav-drop__panel">
             @for (item of categoryMenu; track item.label) {
@@ -25,10 +25,10 @@
           </div>
         </div>
 
-        <a routerLink="/about" class="nav-link">About</a>
+        <a routerLink="/about" class="nav-link">Journal</a>
       </div>
 
-      <a routerLink="/" class="brand-mark" aria-label="ROCKIE home">ROCKIE</a>
+      <a routerLink="/" class="brand-mark" aria-label="ROCKIE home">rockie</a>
 
       <div class="nav-right">
         <button type="button" class="nav-icon" (click)="toggleSearch()" aria-label="Search products" [attr.aria-expanded]="searchOpen">

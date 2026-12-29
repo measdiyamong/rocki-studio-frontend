@@ -98,6 +98,14 @@ export class ProductDetail {
   gallery: string[] = [];
 
   buildGallery(product: Product): string[] {
+    // Prefer the API gallery rendered in displayOrder (front, flat-lay, walking, back, details).
+    const fromApi = [...(product.images ?? [])]
+      .sort((a, b) => a.displayOrder - b.displayOrder || Number(b.isPrimary) - Number(a.isPrimary))
+      .map((image) => image.imageUrl)
+      .filter(Boolean);
+    if (fromApi.length) return fromApi;
+
+    // Fallback for products without uploaded images.
     const base = product.image || '/Banner.png';
     const shots = [base];
     if (product.hoverImage && product.hoverImage !== base) shots.push(product.hoverImage);
