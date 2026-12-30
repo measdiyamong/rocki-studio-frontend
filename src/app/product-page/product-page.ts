@@ -152,10 +152,26 @@ export class ProductPage {
     return count;
   }
 
+  /** Homepage category tiles that group products by garment keywords. */
+  private readonly collectionKeywords: Record<string, string[]> = {
+    outerwear: ['coat', 'jacket', 'blazer', 'overshirt'],
+    'casual essentials': ['shirt', 'polo', 'sweater', 'dress', 'skirt', 'tee', 'trouser'],
+    'casual-essentials': ['shirt', 'polo', 'sweater', 'dress', 'skirt', 'tee', 'trouser'],
+  };
+
+  private matchesCategory(product: Product, selectedCategory: string): boolean {
+    const selected = selectedCategory.trim().toLowerCase();
+    if ((product.category ?? '').trim().toLowerCase() === selected) return true;
+    const keywords = this.collectionKeywords[selected];
+    if (!keywords) return false;
+    const title = (product.title ?? '').toLowerCase();
+    return keywords.some(keyword => title.includes(keyword));
+  }
+
   filterProducts(products: Product[]): Product[] {
     const query = this.searchTerm.trim().toLowerCase();
     return products.filter(product => {
-      if (this.selectedCategory !== 'all' && (product.category ?? '') !== this.selectedCategory) return false;
+      if (this.selectedCategory !== 'all' && !this.matchesCategory(product, this.selectedCategory)) return false;
 
       if (this.selectedGender !== 'all' && (product.gender ?? 'unisex') !== this.selectedGender) return false;
 

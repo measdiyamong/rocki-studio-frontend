@@ -65,37 +65,40 @@
   </section>
 
   <!-- ── Featured collections ────────────────────── -->
-  <section class="section categories" aria-labelledby="collections-title">
-    <div class="shell section-head">
-      <div>
-        <p class="eyebrow">Shop the collection</p>
-        <h2 id="collections-title">Categories</h2>
+  <section class="categories" aria-label="Shop by category">
+    @let categories = (categoryService.categories$ | async) ?? [];
+    @let categoriesLoading = (categoryService.loading$ | async);
+
+    @if (categories.length) {
+      <div class="category-split" [class.category-split--single]="categories.length === 1">
+        @for (category of categories; track category.id) {
+          <a
+            class="category-card"
+            routerLink="/product-page"
+            [queryParams]="categoryQueryParams(category)"
+          >
+            <img
+              class="category-card__image"
+              [src]="category.imageUrl"
+              [alt]="category.name"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="category-card__title">Shop {{ category.name }}</span>
+          </a>
+        }
       </div>
-      <a class="text-link" routerLink="/product-page">Browse everything</a>
-    </div>
-
-    <div class="collections-grid">
-      <a class="collection-card" routerLink="/product-page" [queryParams]="{ gender: 'men' }">
-        <img src="/images/lookbook/collection-menswear.jpg" alt="Men's collection" loading="lazy">
-        <div class="collection-card__label"><h3>Men</h3><span>Explore</span></div>
-      </a>
-      <a class="collection-card" routerLink="/product-page" [queryParams]="{ gender: 'women' }">
-        <img src="/images/lookbook/collection-womenswear.jpg" alt="Women's collection" loading="lazy">
-        <div class="collection-card__label"><h3>Women</h3><span>Explore</span></div>
-      </a>
-    </div>
-  </section>
-
-  <!-- ── Editorial image row ─────────────────────── -->
-  <section class="editorial-row" aria-label="Collection lookbook">
-    <div class="editorial-row__grid">
-      <figure class="editorial-row__item">
-        <img src="/images/lookbook/collection-essentials.jpg" alt="Minimal fashion essentials" loading="lazy">
-      </figure>
-      <figure class="editorial-row__item">
-        <img src="/images/lookbook/collection-new-season.jpg" alt="New season fashion collection" loading="lazy">
-      </figure>
-    </div>
+    } @else if (categoriesLoading) {
+      <div class="category-split" aria-hidden="true">
+        <div class="category-card skeleton"></div>
+        <div class="category-card skeleton"></div>
+      </div>
+    } @else {
+      <div class="category-status" role="alert">
+        <p>We could not load the categories.</p>
+        <button type="button" class="text-link" (click)="categoryService.refreshCategories()">Try again</button>
+      </div>
+    }
   </section>
 
   <!-- ── Best sellers ────────────────────────────── -->
@@ -133,24 +136,62 @@
     }
   </section>
 
-  <!-- ── Brand story ─────────────────────────────── -->
-  <section class="section shell editorial editorial--reverse" aria-labelledby="story-title">
-    <figure class="editorial__media" aria-label="Atelier photograph">
-      <img
-        src="/images/lookbook/editorial-portrait.jpg"
-        alt="Minimalist fashion portrait in neutral tones"
-        loading="lazy"
-      >
-    </figure>
-    <div class="editorial__copy">
-      <p class="eyebrow">About ROCKIE</p>
-      <h2 id="story-title">Designed around<br>real life.</h2>
-      <p class="editorial__text">
-        We approach each piece through scale, tactility and function. The result
-        is an evolving wardrobe of practical forms made to be revisited often.
-      </p>
-      <a class="text-link" routerLink="/about">Read our story</a>
-    </div>
+  <!-- ── Brand story banners (API-driven) ────────── -->
+  <section class="about-editorial" aria-labelledby="story-title">
+    <h2 id="story-title" class="sr-only">About ROCKIE</h2>
+
+    @let banners = (bannerService.banners$ | async) ?? [];
+    @let bannersLoading = (bannerService.loading$ | async);
+    @let bannersError = (bannerService.error$ | async);
+
+    @if (banners.length) {
+      <div class="about-banners">
+        @for (copy of aboutBanners; track copy.id; let i = $index) {
+          @let banner = banners[i];
+          @if (banner) {
+            <article class="about-banner" [attr.data-banner]="banner.slug">
+              <img
+                class="about-banner__image"
+                [src]="banner.imageUrl"
+                [alt]="banner.title + ' — ROCKIE STUDIO'"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="about-banner__overlay">
+                <div class="about-banner__content">
+                  <p class="about-banner__eyebrow">
+                    <span class="about-banner__dash" aria-hidden="true">-</span>
+                    <span>{{ copy.eyebrow }}</span>
+                  </p>
+                  <h3 class="about-banner__title">{{ copy.heading }}</h3>
+                  <a
+                    class="about-banner__cta"
+                    [routerLink]="copy.link"
+                    [queryParams]="copy.queryParams ?? {}"
+                  >
+                    <span>{{ copy.cta }}</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          }
+        }
+      </div>
+    } @else if (bannersLoading) {
+      <div class="about-banners" aria-hidden="true">
+        @for (n of [1, 2, 3]; track n) {
+          <div class="about-banner skeleton"></div>
+        }
+      </div>
+    } @else {
+      <div class="category-status" role="alert">
+        <p>{{ bannersError || 'We could not load the featured stories.' }}</p>
+        <button type="button" class="text-link" (click)="bannerService.refreshBanners()">Try again</button>
+      </div>
+    }
   </section>
 
   <!-- ── Service strip ───────────────────────────── -->

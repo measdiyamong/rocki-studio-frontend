@@ -6,6 +6,18 @@
   background: var(--snow);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ── Hero ─────────────────────────────────────────── */
 .hero {
   display: grid;
@@ -24,6 +36,8 @@
 }
 
 .hero__overlay {
+  position: relative;
+  z-index: 1;
   grid-row: 1;
   grid-column: 1;
   display: grid;
@@ -104,187 +118,231 @@
   width: 100%;
   max-width: none;
   padding: 0;
+  background: var(--snow);
 }
 
-.collections-grid {
-  display: flex;
-  align-items: stretch;
+/* Full-bleed editorial split: two equal image cards with no gap. */
+.category-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0;
   width: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  font-size: 0;
-  line-height: 0;
+  background: #141414;
 }
 
-.collection-card {
+.category-split--single {
+  grid-template-columns: 1fr;
+}
+
+.category-card {
   position: relative;
   display: block;
   width: 100%;
+  aspect-ratio: 8 / 7;
   margin: 0;
   padding: 0;
   border: 0;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
-  max-height: 46rem;
-  background: #dedcd4;
-  line-height: 1;
+  background: #d9d6cf;
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
 }
 
-.collection-card img {
+.category-card__image {
   display: block;
   width: 100%;
   height: 100%;
   margin: 0;
   padding: 0;
   object-fit: cover;
-  object-position: center;
+  object-position: center center;
   vertical-align: top;
-  filter: saturate(0.65) contrast(0.98);
-  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
+  transition: transform 500ms ease;
+  will-change: transform;
 }
 
-.collection-card:hover img {
-  transform: scale(1.04);
-  filter: saturate(1) contrast(1);
+.category-card:hover .category-card__image,
+.category-card:focus-visible .category-card__image {
+  transform: scale(1.03);
 }
 
-.collection-card__label {
+.category-card__title {
   position: absolute;
-  inset: auto 0 0 0;
+  inset: 0;
+  z-index: 1;
   display: flex;
-  align-items: end;
-  justify-content: space-between;
-  padding: 2.8rem 1rem 1rem;
-  background: linear-gradient(to top, rgba(37, 37, 34, 0.72), transparent);
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
 }
 
-.collection-card__label h3 {
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  text-transform: none;
-  text-indent: 0;
+.category-card:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -6px;
+}
+
+.category-status {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  padding: 4rem 1.15rem;
+  color: #66665f;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ── About editorial banners ──────────────────────── */
+.about-editorial {
+  width: 100%;
+  padding-block: 0;
+  background: var(--snow);
+}
+
+.about-banners {
+  display: grid;
+  gap: 0;
+  width: 100%;
+}
+
+.about-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 700;
+  margin: 0;
+  overflow: hidden;
+  background: #1b1b19;
+  isolation: isolate;
+}
+
+.about-banner__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Keep each model's face and the key garment inside the wide banner crop. */
+.about-banner[data-banner="knit-quarter-zip"] .about-banner__image {
+  object-position: 52% 22%;
+}
+
+.about-banner[data-banner="lounge-essentials"] .about-banner__image {
+  object-position: 62% 38%;
+}
+
+.about-banner:hover .about-banner__image,
+.about-banner:focus-within .about-banner__image {
+  transform: scale(1.03);
+}
+
+.about-banner__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 5rem);
+  background:
+    linear-gradient(180deg, rgba(8, 8, 7, 0.24) 0%, rgba(8, 8, 7, 0.54) 50%, rgba(8, 8, 7, 0.24) 100%),
+    radial-gradient(ellipse 58% 120% at 50% 50%, rgba(8, 8, 7, 0.34) 0%, rgba(8, 8, 7, 0.12) 62%, rgba(8, 8, 7, 0) 100%);
+  text-align: center;
+}
+
+.about-banner__content {
+  width: min(54rem, 88%);
   color: #ffffff;
 }
 
-.collection-card__label span {
-  padding-bottom: 0.15rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 0.62rem;
-}
-
-/* ── Editorial image row ──────────────────────────── */
-.editorial-row {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-.editorial-row__grid {
+.about-banner__eyebrow {
   display: flex;
-  align-items: stretch;
-  gap: 0;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  font-size: 0;
-  line-height: 0;
-}
-
-.editorial-row__item {
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  max-height: 46rem;
-  background: #dedcd4;
-}
-
-.editorial-row__item img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  object-fit: cover;
-  object-position: center;
-  vertical-align: top;
-  filter: saturate(0.65) contrast(0.98);
-  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
-}
-
-.editorial-row__item:hover img {
-  transform: scale(1.04);
-  filter: saturate(1) contrast(1);
-}
-
-/* Exact 50/50 split with a 1px overlap on the middle seam so no background
-   line or spacing can show between the two images at any viewport width. */
-.collections-grid > *,
-.editorial-row__grid > * {
-  flex: 0 0 calc(50% + 1px);
-  width: calc(50% + 1px);
-  max-width: none;
-  min-width: 0;
-  margin: 0;
-}
-
-.collections-grid > *:nth-child(2),
-.editorial-row__grid > *:nth-child(2) {
-  margin-left: -1px;
-}
-
-/* ── Editorial split ──────────────────────────────── */
-.editorial {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
   align-items: center;
-  gap: clamp(2.2rem, 8vw, 10rem);
-  padding-block: clamp(5rem, 10vw, 10rem);
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0 0 clamp(0.85rem, 1.6vw, 1.35rem);
+  color: rgba(255, 255, 255, 0.94);
+  font-family: var(--font-sans);
+  font-size: clamp(0.62rem, 0.75vw, 0.74rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
 }
 
-.editorial--reverse .editorial__media {
-  order: 2;
+.about-banner__dash {
+  flex: 0 0 auto;
+  margin-right: 0.1rem;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
-.editorial__media {
+.about-banner__title {
   margin: 0;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  background: #e8e7e4;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: clamp(2.3rem, 4.4vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  text-shadow: 0 2px 26px rgba(0, 0, 0, 0.28);
 }
 
-.editorial__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.65) contrast(0.98);
+.about-banner__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: clamp(1.25rem, 2.2vw, 2rem);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 300ms ease, gap 300ms ease;
 }
 
-.editorial__copy h2 {
-  max-width: 9ch;
-  margin: 1rem 0 1.8rem;
-  font-size: clamp(2.7rem, 4.5vw, 4.7rem);
-  font-weight: 400;
-  line-height: 0.9;
-  letter-spacing: -0.065em;
+.about-banner__cta svg {
+  flex: 0 0 auto;
+  width: 0.95rem;
+  height: 0.95rem;
+  transition: transform 300ms ease;
 }
 
-.editorial__text {
-  max-width: 28rem;
-  color: #555555;
-  font-size: 0.84rem;
-  line-height: 1.9;
-  letter-spacing: 0.01em;
+.about-banner__cta:hover,
+.about-banner__cta:focus-visible {
+  border-color: #ffffff;
+  gap: 0.95rem;
 }
 
-.editorial__copy .text-link {
-  margin-top: 1.7rem;
+.about-banner__cta:hover svg,
+.about-banner__cta:focus-visible svg {
+  transform: translateX(2px);
+}
+
+.about-banner__cta:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 5px;
 }
 
 /* ── Service strip ────────────────────────────────── */
@@ -337,19 +395,32 @@
   .hero__overlay {
     background: linear-gradient(to top, rgba(244, 243, 238, 0.98) 0%, rgba(244, 243, 238, 0.76) 46%, rgba(244, 243, 238, 0.08) 100%);
   }
-  .editorial {
-    grid-template-columns: 1fr;
-    gap: 1.6rem;
+
+  .featured-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .editorial--reverse .editorial__media {
-    order: 0;
+  .about-banner__overlay {
+    padding: clamp(1.5rem, 4vw, 2.75rem);
   }
 
-  .editorial__media {
-    aspect-ratio: 16 / 10;
+  .about-banner__content {
+    width: min(38rem, 92%);
   }
 
+  .about-banner__eyebrow {
+    letter-spacing: 0.18em;
+  }
+
+  .about-banner__title {
+    font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+  }
+
+  .about-banner__cta {
+    margin-top: 1.1rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+  }
 }
 
 @media (max-width: 720px) {
@@ -359,5 +430,86 @@
 
   .hero__actions .btn {
     flex: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Collections stack vertically on mobile. */
+  .category-split {
+    grid-template-columns: 1fr;
+  }
+
+  .category-card {
+    aspect-ratio: 4 / 5;
+  }
+
+  .category-card__title {
+    font-size: 2rem;
+    letter-spacing: 0.06em;
+  }
+
+  /* About ROCKIE editorial banners. */
+  .about-banner {
+    aspect-ratio: 4 / 5;
+  }
+
+  .about-banner__image {
+    object-position: 50% 50%;
+  }
+
+  .about-banner[data-banner="knit-quarter-zip"] .about-banner__image {
+    object-position: 55% 50%;
+  }
+
+  .about-banner[data-banner="lounge-essentials"] .about-banner__image {
+    object-position: 66% 50%;
+  }
+
+  .about-banner__overlay {
+    padding: 1.5rem 1.35rem;
+    background:
+      linear-gradient(180deg, rgba(8, 8, 7, 0.28) 0%, rgba(8, 8, 7, 0.6) 50%, rgba(8, 8, 7, 0.32) 100%),
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(8, 8, 7, 0.34) 0%, rgba(8, 8, 7, 0.14) 70%, rgba(8, 8, 7, 0) 100%);
+  }
+
+  .about-banner__content {
+    width: 100%;
+  }
+
+  .about-banner__eyebrow {
+    margin-bottom: 0.75rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.22em;
+  }
+
+  .about-banner__title {
+    font-size: clamp(2rem, 8.8vw, 2.75rem);
+    line-height: 1.02;
+  }
+
+  .about-banner__cta {
+    margin-top: 1.35rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-card__image {
+    transition: none;
+  }
+
+  .category-card:hover .category-card__image,
+  .category-card:focus-visible .category-card__image {
+    transform: none;
+  }
+
+  .about-banner__image {
+    transition: none;
+  }
+
+  .about-banner:hover .about-banner__image,
+  .about-banner:focus-within .about-banner__image {
+    transform: none;
   }
 }
