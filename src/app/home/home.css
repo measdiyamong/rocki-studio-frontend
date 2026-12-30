@@ -100,24 +100,47 @@
 }
 
 /* ── Collections grid ─────────────────────────────── */
+.categories {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
 .collections-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(0.7rem, 1.1vw, 1.1rem);
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
 }
 
 .collection-card {
   position: relative;
   display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
   overflow: hidden;
   aspect-ratio: 4 / 5;
+  max-height: 46rem;
   background: #dedcd4;
+  line-height: 1;
 }
 
 .collection-card img {
+  display: block;
   width: 100%;
   height: 100%;
+  margin: 0;
+  padding: 0;
   object-fit: cover;
+  object-position: center;
+  vertical-align: top;
   filter: saturate(0.65) contrast(0.98);
   transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
 }
@@ -152,6 +175,68 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.8);
   color: rgba(255, 255, 255, 0.9);
   font-size: 0.62rem;
+}
+
+/* ── Editorial image row ──────────────────────────── */
+.editorial-row {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.editorial-row__grid {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+}
+
+.editorial-row__item {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  max-height: 46rem;
+  background: #dedcd4;
+}
+
+.editorial-row__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+  vertical-align: top;
+  filter: saturate(0.65) contrast(0.98);
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
+}
+
+.editorial-row__item:hover img {
+  transform: scale(1.04);
+  filter: saturate(1) contrast(1);
+}
+
+/* Exact 50/50 split with a 1px overlap on the middle seam so no background
+   line or spacing can show between the two images at any viewport width. */
+.collections-grid > *,
+.editorial-row__grid > * {
+  flex: 0 0 calc(50% + 1px);
+  width: calc(50% + 1px);
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+
+.collections-grid > *:nth-child(2),
+.editorial-row__grid > *:nth-child(2) {
+  margin-left: -1px;
 }
 
 /* ── Editorial split ──────────────────────────────── */
@@ -227,8 +312,7 @@
 
 /* ── Responsive ───────────────────────────────────── */
 @media (max-width: 1024px) {
-  .featured-grid,
-  .collections-grid {
+  .featured-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -269,8 +353,7 @@
 }
 
 @media (max-width: 720px) {
-  .featured-grid,
-  .collections-grid {
+  .featured-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

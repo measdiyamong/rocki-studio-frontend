@@ -65,8 +65,8 @@
   </section>
 
   <!-- ── Featured collections ────────────────────── -->
-  <section class="section shell" aria-labelledby="collections-title">
-    <div class="section-head">
+  <section class="section categories" aria-labelledby="collections-title">
+    <div class="shell section-head">
       <div>
         <p class="eyebrow">Shop the collection</p>
         <h2 id="collections-title">Categories</h2>
@@ -76,41 +76,25 @@
 
     <div class="collections-grid">
       <a class="collection-card" routerLink="/product-page" [queryParams]="{ gender: 'men' }">
-        <img src="/images/lookbook/collection-menswear.jpg" alt="Menswear collection" loading="lazy">
-        <div class="collection-card__label"><h3>Menswear</h3><span>Explore</span></div>
+        <img src="/images/lookbook/collection-menswear.jpg" alt="Men's collection" loading="lazy">
+        <div class="collection-card__label"><h3>Men</h3><span>Explore</span></div>
       </a>
       <a class="collection-card" routerLink="/product-page" [queryParams]="{ gender: 'women' }">
-        <img src="/images/lookbook/collection-womenswear.jpg" alt="Womenswear collection" loading="lazy">
-        <div class="collection-card__label"><h3>Womenswear</h3><span>Explore</span></div>
-      </a>
-      <a class="collection-card" routerLink="/product-page" [queryParams]="{ gender: 'unisex' }">
-        <img src="/images/lookbook/collection-essentials.jpg" alt="Minimal fashion essentials" loading="lazy">
-        <div class="collection-card__label"><h3>Essentials</h3><span>Explore</span></div>
-      </a>
-      <a class="collection-card" routerLink="/product-page" [queryParams]="{ sort: 'newest' }">
-        <img src="/images/lookbook/collection-new-season.jpg" alt="New season fashion collection" loading="lazy">
-        <div class="collection-card__label"><h3>New season</h3><span>Explore</span></div>
+        <img src="/images/lookbook/collection-womenswear.jpg" alt="Women's collection" loading="lazy">
+        <div class="collection-card__label"><h3>Women</h3><span>Explore</span></div>
       </a>
     </div>
   </section>
 
-  <!-- ── Editorial campaign ──────────────────────── -->
-  <section class="section shell editorial" aria-labelledby="editorial-title">
-    <figure class="editorial__media" aria-label="AW26 editorial photography">
-      <img
-        src="/images/lookbook/editorial-studio.jpg"
-        alt="Minimal fashion editorial photographed in a studio"
-        loading="lazy"
-      >
-    </figure>
-    <div class="editorial__copy">
-      <p class="eyebrow">Collection notes</p>
-      <h2 id="editorial-title">Clothes for<br>daily use.</h2>
-      <p class="editorial__text">
-        A modular wardrobe built around texture, volume and utility. Soft layers
-        meet compact tailoring in a considered edit for the season ahead.
-      </p>
-      <a class="text-link" routerLink="/product-page">Discover the edit</a>
+  <!-- ── Editorial image row ─────────────────────── -->
+  <section class="editorial-row" aria-label="Collection lookbook">
+    <div class="editorial-row__grid">
+      <figure class="editorial-row__item">
+        <img src="/images/lookbook/collection-essentials.jpg" alt="Minimal fashion essentials" loading="lazy">
+      </figure>
+      <figure class="editorial-row__item">
+        <img src="/images/lookbook/collection-new-season.jpg" alt="New season fashion collection" loading="lazy">
+      </figure>
     </div>
   </section>
 
