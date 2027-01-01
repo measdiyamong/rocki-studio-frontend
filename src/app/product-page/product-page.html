@@ -1,16 +1,4 @@
 <main class="listing">
-  <header class="shell listing__head">
-    <p class="eyebrow">ROCKIE collection</p>
-    <h1>All pieces</h1>
-    <p class="listing__intro">
-      @if (searchTerm) {
-        Results for “{{ searchTerm }}”
-      } @else {
-        A rotating selection of everyday forms, developed with proportion, texture and utility in mind.
-      }
-    </p>
-  </header>
-
   @let products = (productService.products$ | async) ?? [];
   @let visible = sortProducts(filterProducts(products));
 

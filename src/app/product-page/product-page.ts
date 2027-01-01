@@ -81,6 +81,12 @@ export class ProductPage {
   categories(products: Product[]): { key: string; label: string }[] {
     const categories = [...new Set(products.map(p => p.category).filter((c): c is string => !!c))];
     categories.sort();
+    if (
+      this.selectedCategory !== 'all' &&
+      !categories.some(c => c.toLowerCase() === this.selectedCategory.toLowerCase())
+    ) {
+      categories.push(this.selectedCategory);
+    }
     return [
       { key: 'all', label: 'All' },
       ...categories.map(c => ({ key: c, label: c })),
@@ -152,11 +158,25 @@ export class ProductPage {
     return count;
   }
 
-  /** Homepage category tiles that group products by garment keywords. */
+  /** Homepage tiles and mega-menu categories that group products by garment keywords. */
   private readonly collectionKeywords: Record<string, string[]> = {
+    clothing: ['coat', 'jacket', 'blazer', 'overshirt', 'shirt', 'polo', 'sweater', 'dress', 'skirt', 'tee', 'trouser', 'knit', 'denim'],
     outerwear: ['coat', 'jacket', 'blazer', 'overshirt'],
     'casual essentials': ['shirt', 'polo', 'sweater', 'dress', 'skirt', 'tee', 'trouser'],
     'casual-essentials': ['shirt', 'polo', 'sweater', 'dress', 'skirt', 'tee', 'trouser'],
+    trousers: ['trouser', 'pants', 'chino'],
+    suits: ['suit', 'blazer'],
+    jackets: ['jacket', 'blazer', 'overshirt'],
+    coats: ['coat', 'overcoat'],
+    shirts: ['shirt', 'overshirt'],
+    knitwear: ['knit', 'sweater', 'cardigan'],
+    jeans: ['jeans', 'denim'],
+    polos: ['polo'],
+    sweatshirts: ['sweatshirt', 'hoodie'],
+    dresses: ['dress'],
+    tops: ['top', 'shirt', 'blouse', 'tee', 'sweater', 'knit', 'cardigan'],
+    skirts: ['skirt'],
+    'shoes & accessories': ['shoe', 'sneaker', 'boot', 'accessor', 'bag', 'belt'],
   };
 
   private matchesCategory(product: Product, selectedCategory: string): boolean {

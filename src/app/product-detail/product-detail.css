@@ -382,15 +382,210 @@
   font-weight: 600;
 }
 
-/* ── Related ──────────────────────────────────────── */
-.detail-related {
-  margin-top: clamp(3rem, 6vw, 5rem);
+/* ── You may also like ───────────────────────────── */
+.also-like {
+  --rec-gap: clamp(0.7rem, 1.1vw, 1.1rem);
+  margin-top: clamp(3.2rem, 6.5vw, 5.5rem);
 }
 
-.related-grid {
+.also-like__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.2rem, 2.4vw, 1.9rem);
+}
+
+.also-like__title {
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 1vw, 0.82rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.also-like__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.also-like__arrow {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(2rem, 3vw, 3.5rem) clamp(0.65rem, 1vw, 1rem);
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #111111;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.also-like__arrow svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.also-like__arrow:hover:not(:disabled) {
+  opacity: 0.5;
+}
+
+.also-like__arrow:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+
+.also-like__viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.also-like__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.also-like__viewport:focus-visible {
+  outline: 1px solid rgba(17, 17, 17, 0.35);
+  outline-offset: 0.4rem;
+}
+
+.also-like__track {
+  display: flex;
+  gap: var(--rec-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rec-card {
+  flex: 0 0 calc((100% - 3 * var(--rec-gap)) / 4);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.rec-card__link {
+  display: grid;
+  gap: 0.75rem;
+  color: #111111;
+}
+
+.rec-card__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #e7e5dd;
+}
+
+.rec-card__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.74) contrast(0.98);
+  transition:
+    opacity 0.5s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease;
+}
+
+.rec-card__img--primary {
+  z-index: 0;
+}
+
+.rec-card__img--hover {
+  z-index: 1;
+  opacity: 0;
+}
+
+.rec-card__link:hover .rec-card__img,
+.rec-card__link:focus-visible .rec-card__img {
+  transform: scale(1.035);
+  filter: saturate(0.96) contrast(0.99);
+}
+
+.rec-card__link:hover .rec-card__img--hover,
+.rec-card__link:focus-visible .rec-card__img--hover {
+  opacity: 1;
+}
+
+.rec-card__info {
+  display: grid;
+  gap: 0.32rem;
+  padding-inline: 0.05rem;
+}
+
+.rec-card__name {
+  font-size: 0.67rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.rec-card__price {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #111111;
+}
+
+.rec-card__colors {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-top: 0.1rem;
+  min-width: 0;
+}
+
+.rec-card__swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  flex-shrink: 0;
+}
+
+.rec-card__swatch {
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  border-radius: 999px;
+}
+
+.rec-card__color-label {
+  overflow: hidden;
+  color: #888888;
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .rec-card {
+    flex-basis: calc((100% - var(--rec-gap)) / 2);
+  }
+}
+
+@media (max-width: 640px) {
+  .rec-card {
+    flex-basis: 70%;
+  }
 }
 
 /* ── Modal ────────────────────────────────────────── */
@@ -495,10 +690,6 @@
 
   .detail-gallery {
     position: static;
-  }
-
-  .related-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .detail-skeleton {

@@ -189,20 +189,85 @@
         </section>
       </div>
 
-      <!-- ── Related ─────────────────────────────── -->
-      @if (similarItems.length) {
-        <section class="detail-related" aria-labelledby="related-title">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">Complete the look</p>
-              <h2 id="related-title">You may also like</h2>
-            </div>
-            <a class="text-link" routerLink="/product-page">View all</a>
-          </div>
-          <div class="related-grid">
-            @for (item of similarItems; track item._id) {
-              <app-content [product]="item" (OnAddToCart)="addToCartFromCard($event)"></app-content>
+      <!-- ── You may also like ───────────────────── -->
+      @if (recommendations.length) {
+        <section class="also-like" aria-labelledby="also-like-title">
+          <header class="also-like__head">
+            <h2 id="also-like-title" class="also-like__title">YOU MAY ALSO LIKE</h2>
+            @if (recommendations.length > 1) {
+              <div class="also-like__controls">
+                <button
+                  type="button"
+                  class="also-like__arrow"
+                  (click)="scrollRecommendations(-1)"
+                  [disabled]="!recCanPrev"
+                  aria-label="Previous recommendations">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5"/>
+                    <path d="m11 6-6 6 6 6"/>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="also-like__arrow"
+                  (click)="scrollRecommendations(1)"
+                  [disabled]="!recCanNext"
+                  aria-label="Next recommendations">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/>
+                    <path d="m13 6 6 6-6 6"/>
+                  </svg>
+                </button>
+              </div>
             }
+          </header>
+
+          <div
+            #recViewport
+            class="also-like__viewport"
+            tabindex="0"
+            role="region"
+            aria-label="Recommended products"
+            (scroll)="onRecommendationsScroll()">
+            <ul class="also-like__track">
+              @for (item of recommendations; track item.product._id) {
+                <li class="rec-card">
+                  <a
+                    class="rec-card__link"
+                    [routerLink]="['/ProductDetail']"
+                    [queryParams]="{ product_id: item.product._id }">
+                    <span class="rec-card__media">
+                      <img
+                        class="rec-card__img rec-card__img--primary"
+                        [src]="item.primaryImage"
+                        [alt]="item.product.title"
+                        loading="lazy">
+                      @if (item.hoverImage) {
+                        <img
+                          class="rec-card__img rec-card__img--hover"
+                          [src]="item.hoverImage"
+                          [alt]="item.product.title + ' — alternate view'"
+                          loading="lazy">
+                      }
+                    </span>
+                    <span class="rec-card__info">
+                      <span class="rec-card__name">{{ item.product.title }}</span>
+                      <span class="rec-card__price">{{ item.product.price | currency:'USD':'symbol':'1.0-2' }}</span>
+                      @if (item.product.colors?.length) {
+                        <span class="rec-card__colors">
+                          <span class="rec-card__swatches" aria-hidden="true">
+                            @for (color of item.product.colors!; track color) {
+                              <span class="rec-card__swatch" [style.background]="colorHex(color)"></span>
+                            }
+                          </span>
+                          <span class="rec-card__color-label">{{ item.product.colors!.join(' / ') }}</span>
+                        </span>
+                      }
+                    </span>
+                  </a>
+                </li>
+              }
+            </ul>
           </div>
         </section>
       }
