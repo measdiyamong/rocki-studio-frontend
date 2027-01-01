@@ -1,12 +1,22 @@
-@if (cartService.drawerOpen$ | async; as isOpen) {
-  <div
-    class="drawer-backdrop"
-    [class.is-open]="isOpen"
-    (click)="cartService.closeDrawer()"
-    aria-hidden="true"
-  ></div>
+@let isOpen = !!(cartService.drawerOpen$ | async);
 
-  <aside class="cart-drawer" [class.is-open]="isOpen" role="dialog" aria-label="Shopping bag" aria-modal="true">
+<!-- Always rendered so opening/closing can animate; hidden and inert while closed. -->
+<div
+  class="drawer-backdrop"
+  [class.is-open]="isOpen"
+  (click)="cartService.closeDrawer()"
+  aria-hidden="true"
+></div>
+
+<aside
+  class="cart-drawer"
+  [class.is-open]="isOpen"
+  role="dialog"
+  aria-label="Shopping bag"
+  [attr.aria-modal]="isOpen ? 'true' : null"
+  [attr.aria-hidden]="isOpen ? null : 'true'"
+  [attr.inert]="isOpen ? null : ''"
+>
     <header class="cart-drawer__head">
       <h2>Your bag <span>({{ (cartService.items$ | async)?.length || 0 }})</span></h2>
       <button type="button" class="cart-drawer__close" (click)="cartService.closeDrawer()" aria-label="Close bag">
@@ -65,5 +75,4 @@
         </footer>
       }
     }
-  </aside>
-}
+</aside>

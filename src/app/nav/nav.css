@@ -130,22 +130,33 @@
 
 .nav-icon svg,
 .nav-bag svg {
+  display: block;
+  flex-shrink: 0;
   width: 1.02rem;
   height: 1.02rem;
 }
 
 .nav-bag {
   position: relative;
-  gap: 0.3rem;
 }
 
 .bag-badge {
-  min-width: 0.6rem;
-  color: var(--jet);
-  font-size: 0.62rem;
-  font-weight: 400;
+  position: absolute;
+  top: -0.24rem;
+  right: -0.34rem;
+  display: grid;
+  place-items: center;
+  min-width: 0.82rem;
+  height: 0.82rem;
+  padding: 0 0.18rem;
+  border-radius: 999px;
+  background: var(--jet);
+  color: var(--snow);
+  font-size: 0.5rem;
+  font-weight: 500;
   letter-spacing: 0;
   line-height: 1;
+  pointer-events: none;
 }
 
 .nav-user {

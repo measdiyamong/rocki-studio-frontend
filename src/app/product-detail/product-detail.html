@@ -92,7 +92,6 @@
             <div class="detail-block">
               <div class="detail-block__head">
                 <span>Size</span>
-                <button type="button" class="detail-sizeguide" (click)="sizeGuideOpen = true">Size guide</button>
               </div>
               <div class="detail-sizes">
                 @for (size of product.sizes; track size) {
@@ -185,6 +184,35 @@
                 </div>
               }
             </div>
+
+            <div class="accordion">
+              <button type="button" class="accordion__head" (click)="togglePanel('size-guide')" [attr.aria-expanded]="isPanelOpen('size-guide')">
+                <span>Size guide</span>
+                <span class="accordion__icon" aria-hidden="true">{{ isPanelOpen('size-guide') ? '−' : '+' }}</span>
+              </button>
+              @if (isPanelOpen('size-guide')) {
+                <div class="accordion__body">
+                  <p>Measurements in centimetres, based on a regular fit. If you are between sizes, we recommend sizing up.</p>
+                  <table class="size-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Size</th>
+                        <th scope="col">Chest</th>
+                        <th scope="col">Waist</th>
+                        <th scope="col">Length</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>XS</td><td>88 – 92</td><td>72 – 76</td><td>64</td></tr>
+                      <tr><td>S</td><td>92 – 96</td><td>76 – 80</td><td>66</td></tr>
+                      <tr><td>M</td><td>96 – 100</td><td>80 – 86</td><td>68</td></tr>
+                      <tr><td>L</td><td>100 – 106</td><td>86 – 92</td><td>70</td></tr>
+                      <tr><td>XL</td><td>106 – 112</td><td>92 – 98</td><td>72</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              }
+            </div>
           </div>
         </section>
       </div>
@@ -272,40 +300,5 @@
         </section>
       }
     </main>
-  }
-
-  <!-- ── Size guide modal ──────────────────────────── -->
-  @if (sizeGuideOpen) {
-    <div class="modal-backdrop" (click)="sizeGuideOpen = false" aria-hidden="true"></div>
-    <div class="modal" role="dialog" aria-modal="true" aria-label="Size guide">
-      <header class="modal__head">
-        <h2>Size guide</h2>
-        <button type="button" class="modal__close" (click)="sizeGuideOpen = false" aria-label="Close size guide">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <path d="M6 6l12 12M18 6 6 18"/>
-          </svg>
-        </button>
-      </header>
-      <div class="modal__body">
-        <p class="modal__note">Measurements in centimetres, based on a regular fit. If you are between sizes, we recommend sizing up.</p>
-        <table class="size-table">
-          <thead>
-            <tr>
-              <th scope="col">Size</th>
-              <th scope="col">Chest</th>
-              <th scope="col">Waist</th>
-              <th scope="col">Length</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>XS</td><td>88 – 92</td><td>72 – 76</td><td>64</td></tr>
-            <tr><td>S</td><td>92 – 96</td><td>76 – 80</td><td>66</td></tr>
-            <tr><td>M</td><td>96 – 100</td><td>80 – 86</td><td>68</td></tr>
-            <tr><td>L</td><td>100 – 106</td><td>86 – 92</td><td>70</td></tr>
-            <tr><td>XL</td><td>106 – 112</td><td>92 – 98</td><td>72</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
   }
 </div>

@@ -36,7 +36,6 @@ export class ProductDetail {
   selectedSize = '';
   quantity = 1;
   variantError = '';
-  sizeGuideOpen = false;
 
   /** Ranked "You may also like" products with their resolved gallery images. */
   recommendations: RecommendedProduct[] = [];
@@ -147,7 +146,6 @@ export class ProductDetail {
     this.quantity = 1;
     this.gallery = [];
     this.recommendations = [];
-    this.sizeGuideOpen = false;
     this.openPanels.clear();
   }
 
